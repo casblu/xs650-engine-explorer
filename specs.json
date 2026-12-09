@@ -96,6 +96,62 @@
    ]
   },
   {
+   "id": "SG",
+   "title": "Yamaha XS650 Supplementary Service Manual, models 1978-80: XS650SE (2M0) specification pages, engine 2F0 (a separate factory publication from SMA). Read from the manymanuals.com copy titled 'Yamaha XS650SG Specifications', pages 153-159 (repeated on 204-207); text saved as src/sg/p*.html",
+   "urls": [
+    "https://yamaha.manymanuals.com/motorcycles/xs650sg/specifications-36394/153"
+   ]
+  },
+  {
+   "id": "SGG",
+   "title": "Same manymanuals.com compilation, XS650G/SG (3G0/3G1, 1980) and XS650H/SH (1981) specification pages 95 and 126 (later engines, used only for the compression-ratio history)",
+   "urls": [
+    "https://yamaha.manymanuals.com/motorcycles/xs650sg/specifications-36394/95"
+   ]
+  },
+  {
+   "id": "CW",
+   "title": "Cycle World road test, March 1979 (1978/79 XS650F), reprinted by the XS650 Club of Australia",
+   "urls": [
+    "https://xs650.org.au/1978-yamaha-xs650f/"
+   ]
+  },
+  {
+   "id": "XSD",
+   "title": "xs650.com forum: 'deck height' thread (measured crank centreline to top of cylinder 8.1 in; included valve angle 76°)",
+   "urls": [
+    "https://www.xs650.com/threads/deck-height.20229/"
+   ]
+  },
+  {
+   "id": "XSDIM",
+   "title": "xs650.com forum: 'Looking for engine dimensions' (tape-measured overall engine size and mount photos)",
+   "urls": [
+    "https://www.xs650.com/threads/looking-for-engine-dimensions.56534/"
+   ]
+  },
+  {
+   "id": "MXO",
+   "title": "MikesXS blog: Step-by-step Yamaha XS650 engine overhaul (bikerworld.co.uk teardown, 48 photos saved in refs/web/mikes/)",
+   "urls": [
+    "https://www.mikesxs.net/blog/step-by-stepyamaha-xs650-engine-overhaul-instructions/"
+   ]
+  },
+  {
+   "id": "XSCL",
+   "title": "thexscafe: XS650 left-hand engine cover (photos of the left cover, clutch adjuster and gasket)",
+   "urls": [
+    "https://thexscafedotcom.wordpress.com/2020/12/29/xs650-left-hand-engine-cover/"
+   ]
+  },
+  {
+   "id": "CC",
+   "title": "CycleChaos: Yamaha XS650 / XS650P specifications (gives 8.4:1)",
+   "urls": [
+    "https://www.cyclechaos.com/wiki/Yamaha_XS650_/_XS650P"
+   ]
+  },
+  {
    "id": "CALC",
    "title": "Calculation from verified values",
    "urls": []
@@ -113,7 +169,8 @@
     "RL",
     "CMS",
     "YMUS",
-    "MCS"
+    "MCS",
+    "SG"
    ],
    "note": "The CMSNL 1978 USA fiche is titled 'XS650D/E'; Yamaha USA heads the same diagram 'XS650E (XS650) 1978'. Wikipedia's model history lists the XS-D as 1977 and the XS-E as 1978. This explorer uses the 1978 XS650E."
   },
@@ -127,7 +184,8 @@
     "SMA",
     "MCS",
     "WIKI",
-    "RL"
+    "RL",
+    "SG"
    ]
   },
   {
@@ -140,7 +198,8 @@
     "SMA",
     "MCS",
     "RL",
-    "CALC"
+    "CALC",
+    "SG"
    ],
    "note": "π/4 × 75² × 74 × 2 = 653.45 cc. Wikipedia's infobox rounds to 654 cc."
   },
@@ -153,20 +212,22 @@
    "sources": [
     "SMA",
     "MCS",
-    "WIKI"
+    "WIKI",
+    "SG"
    ]
   },
   {
    "id": "cr",
    "system": "dims",
    "label": "Compression ratio",
-   "value": "8.5:1 (factory service manual, XS650E)",
-   "status": "unverified",
+   "value": "8.5:1 (1978 XS650E / XS650SE, engine 2F0)",
+   "status": "verified",
    "sources": [
     "SMA",
+    "SG",
     "RL"
    ],
-   "note": "CONFLICT: the factory service manual (SMA) and the 1974-80 factory service manual set summary (RL) give 8.5:1 for the XS650E. Wikipedia, motorcyclespecifications.com and moto-data give 8.4:1. Shown as 8.5:1 because it is the factory figure, but only one independent factory source family supports it, so it is marked unverified."
+   "note": "RESOLVED. Two separate Yamaha publications give 8.5:1 for the 2F0 engine: the XS650E service manual (SMA, with a 44.18 cc chamber) and the 1978-80 supplement's XS650SE (2F0) page (SG p.153 and p.204, 43.6 cc chamber; the p.178 copy OCRs as '0.5 : 1', which is a scan error). The same supplement gives 8.7:1 with a 42.5 cc chamber for the 1980-81 XS650G/SG/H/SH (SGG p.95, p.126). The 8.4:1 figure on Wikipedia, motorcyclespecifications.com, moto-data and CycleChaos is a generic all-years figure; none of them cites a factory document. So 8.4:1 is not used for the 1978 engine."
   },
   {
    "id": "start",
@@ -176,7 +237,8 @@
    "status": "verified",
    "sources": [
     "SMA",
-    "MCS"
+    "MCS",
+    "SG"
    ]
   },
   {
@@ -212,7 +274,8 @@
    "status": "verified",
    "sources": [
     "SMA",
-    "Z1"
+    "Z1",
+    "SG"
    ]
   },
   {
@@ -220,9 +283,10 @@
    "system": "bottom",
    "label": "Crankshaft widths",
    "value": "Width C 66 mm (single-cylinder crank-wheel pair); overall width D 186 mm; deflection limit 0.05 mm",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -230,9 +294,10 @@
    "system": "bottom",
    "label": "Con-rod big-end side clearance",
    "value": "0.15-0.4 mm",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -258,7 +323,8 @@
    "sources": [
     "SMA",
     "Z1",
-    "MXS"
+    "MXS",
+    "SG"
    ]
   },
   {
@@ -266,9 +332,10 @@
    "system": "top",
    "label": "Cylinder",
    "value": "Aluminium alloy with cast-iron sleeves",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -276,9 +343,10 @@
    "system": "top",
    "label": "Cylinder bore (std)",
    "value": "75.00 +0.02/-0 mm; taper limit 0.05 mm; out-of-round limit 0.01 mm",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -289,7 +357,8 @@
    "status": "verified",
    "sources": [
     "SMA",
-    "WIKI"
+    "WIKI",
+    "SG"
    ]
   },
   {
@@ -301,7 +370,8 @@
    "sources": [
     "SMA",
     "CMS",
-    "YMUS"
+    "YMUS",
+    "SG"
    ],
    "note": "CMS/Yamaha USA: PIN, PISTON 447-11633-00."
   },
@@ -313,7 +383,8 @@
    "status": "verified",
    "sources": [
     "SMA",
-    "WIKI"
+    "WIKI",
+    "SG"
    ]
   },
   {
@@ -324,27 +395,30 @@
    "status": "verified",
    "sources": [
     "SMA",
-    "CMS"
+    "CMS",
+    "SG"
    ]
   },
   {
    "id": "chamber",
    "system": "head",
    "label": "Combustion chamber volume",
-   "value": "44.18 cc (with Champion N-7Y plug)",
+   "value": "44.18 cc (with Champion N-7Y plug), XS650E",
    "status": "unverified",
    "sources": [
     "SMA"
-   ]
+   ],
+   "note": "The XS650SE page of the 1978-80 supplement (SG p.153) gives 43.6 cc for the same 2F0 engine at the same 8.5:1, and the 1980-81 8.7:1 engines are 42.5 cc (SGG). So this stays single-source."
   },
   {
    "id": "hgasket",
    "system": "head",
    "label": "Head gasket thickness",
    "value": "1.2 mm",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -352,9 +426,10 @@
    "system": "head",
    "label": "Valves",
    "value": "2 per cylinder; head diameter IN 41 mm, EX 35 mm; face width 2.1 mm, seat width 1.3 mm, margin 1.3 mm (both)",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -362,9 +437,10 @@
    "system": "head",
    "label": "Valve stem / guide",
    "value": "Stem 8.0 mm; stem-to-guide clearance IN 0.020-0.044 mm, EX 0.035-0.059 mm",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -372,9 +448,10 @@
    "system": "head",
    "label": "Valve springs",
    "value": "Inner + outer per valve; free length inner 42 mm, outer 42.55 mm; installed (closed) inner 35 mm, outer 37 mm",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -387,7 +464,8 @@
     "SMA",
     "WIKI",
     "CMS"
-   ]
+   ],
+   "note": "The 1978-80 supplement (SG p.154) also lists 4 ball bearings but gives the bearing as type 6005 (normally 25×47×12 mm), so the bearing width is not cross-checked."
   },
   {
    "id": "camdims",
@@ -417,9 +495,10 @@
    "system": "valvetrain",
    "label": "Rocker arms",
    "value": "Rocker arms on 15 mm shafts (clearance 0.009-0.033 mm); lift ratio X:Y = 40 mm : 48.41 mm",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -442,7 +521,8 @@
    "status": "verified",
    "sources": [
     "SMA",
-    "RL"
+    "RL",
+    "SG"
    ]
   },
   {
@@ -453,7 +533,8 @@
    "status": "verified",
    "sources": [
     "SMA",
-    "WIKI"
+    "WIKI",
+    "SG"
    ]
   },
   {
@@ -464,7 +545,8 @@
    "status": "verified",
    "sources": [
     "SMA",
-    "XSC"
+    "XSC",
+    "SG"
    ]
   },
   {
@@ -475,7 +557,8 @@
    "status": "verified",
    "sources": [
     "SMA",
-    "CMS"
+    "CMS",
+    "SG"
    ]
   },
   {
@@ -483,9 +566,10 @@
    "system": "clutch",
    "label": "Clutch plates",
    "value": "7 friction plates (3 mm) + 6 steel plates (1.4 mm); 6 springs, free length 34.6 mm",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -498,7 +582,8 @@
     "SMA",
     "RL",
     "WIKI",
-    "MCS"
+    "MCS",
+    "SG"
    ]
   },
   {
@@ -506,9 +591,10 @@
    "system": "gearbox",
    "label": "Gear ratios",
    "value": "1st 32/13 (2.461), 2nd 27/17 (1.588), 3rd 26/20 (1.300), 4th 23/21 (1.095), 5th 22/23 (0.956)",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -516,9 +602,10 @@
    "system": "gearbox",
    "label": "Shifting",
    "value": "Cam drum, return type",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -526,9 +613,10 @@
    "system": "engine",
    "label": "Kick starter",
    "value": "Bendix type",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -540,7 +628,8 @@
    "sources": [
     "SMA",
     "RPJ",
-    "CMS"
+    "CMS",
+    "SG"
    ],
    "note": "CMS C-12: SPROCKET, DRIVE 17T 93855-17129."
   },
@@ -552,7 +641,8 @@
    "status": "verified",
    "sources": [
     "SMA",
-    "MCS"
+    "MCS",
+    "SG"
    ],
    "note": "MCS lists 2.5 L oil capacity."
   },
@@ -561,9 +651,10 @@
    "system": "oil",
    "label": "Oil pump",
    "value": "Trochoid pump; top clearance 0.10-0.18 mm, tip 0.03-0.09 mm, side 0.03-0.08 mm; 1.3 L/min at 1,000 rpm; bypass valve 1.0 kg/cm²",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -574,7 +665,8 @@
    "status": "verified",
    "sources": [
     "SMA",
-    "WIKI"
+    "WIKI",
+    "SG"
    ],
    "note": "Wikipedia: contact points pre-1980, TCI from 1980."
   },
@@ -583,9 +675,10 @@
    "system": "ignition",
    "label": "Contact-breaker point gap",
    "value": "0.30-0.40 mm; dwell (cam closing angle) 93° ± 5°",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -593,9 +686,10 @@
    "system": "ignition",
    "label": "Ignition timing",
    "value": "15° BTDC at 1,200 rpm",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -607,7 +701,8 @@
    "sources": [
     "SMA",
     "CMS",
-    "RL"
+    "RL",
+    "SG"
    ],
    "note": "CMS A-05 lists both plugs."
   },
@@ -616,9 +711,10 @@
    "system": "ignition",
    "label": "AC generator",
    "value": "14 V, 11 A at 2,000 rpm",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -626,9 +722,10 @@
    "system": "fuel",
    "label": "Air cleaner",
    "value": "Dry foam-rubber element, 2 pcs",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -641,7 +738,8 @@
     "SMA",
     "CMS",
     "MCS",
-    "SHOP"
+    "SHOP",
+    "SG"
    ]
   },
   {
@@ -674,7 +772,8 @@
    "sources": [
     "SMA",
     "SHOP",
-    "CMS"
+    "CMS",
+    "SG"
    ]
   },
   {
@@ -682,9 +781,10 @@
    "system": "carb",
    "label": "Air jet",
    "value": "#140",
-   "status": "unverified",
+   "status": "verified",
    "sources": [
-    "SMA"
+    "SMA",
+    "SG"
    ]
   },
   {
@@ -696,7 +796,8 @@
    "sources": [
     "SMA",
     "SHOP",
-    "CMS"
+    "CMS",
+    "SG"
    ]
   },
   {
@@ -708,7 +809,8 @@
    "sources": [
     "SMA",
     "SHOP",
-    "CMS"
+    "CMS",
+    "SG"
    ]
   },
   {
@@ -720,7 +822,8 @@
    "sources": [
     "SMA",
     "SHOP",
-    "CMS"
+    "CMS",
+    "SG"
    ],
    "note": "The CMSNL grid column is headed 'Needle Jet/Jet Needle-Clip Position' with value 'Z-2 / 502-3'. The needle clip position is not stated separately, so no clip position is given."
   },
@@ -732,7 +835,8 @@
    "status": "verified",
    "sources": [
     "SMA",
-    "CMS"
+    "CMS",
+    "SG"
    ]
   },
   {
@@ -754,7 +858,8 @@
    "status": "verified",
    "sources": [
     "SMA",
-    "SHOP"
+    "SHOP",
+    "SG"
    ]
   },
   {
@@ -766,7 +871,8 @@
    "sources": [
     "SMA",
     "SHOP",
-    "CMS"
+    "CMS",
+    "SG"
    ]
   },
   {
@@ -788,7 +894,8 @@
    "sources": [
     "SMA",
     "CMS",
-    "RL"
+    "RL",
+    "SG"
    ]
   },
   {
@@ -822,6 +929,163 @@
    "sources": [
     "MCS"
    ]
+  },
+  {
+   "id": "deck",
+   "system": "dims",
+   "label": "Deck height (crank centreline to top of cylinder)",
+   "value": "205.7 mm (8.1 in), measured",
+   "status": "unverified",
+   "sources": [
+    "XSD"
+   ],
+   "note": "Forum member kopcicle's measurement, used to fit aftermarket pistons. The model's cylinder top is at 206 mm. Not published by Yamaha."
+  },
+  {
+   "id": "comph",
+   "system": "dims",
+   "label": "Piston compression height (derived)",
+   "value": "About 38.7 mm (205.7 deck − 130 rod − 37 half-stroke; the piston sits about level with the deck at TDC)",
+   "status": "unverified",
+   "sources": [
+    "CALC",
+    "XSD",
+    "Z1"
+   ],
+   "note": "Derived from the measured deck height and the 130 mm 447-type rod. The model uses 38 mm. Yamaha does not publish compression height."
+  },
+  {
+   "id": "pitch",
+   "system": "dims",
+   "label": "Bore pitch (cylinder centre to centre, derived)",
+   "value": "About 120 mm = crank overall width D (186 mm) − one wheel-pair width C (66 mm)",
+   "status": "unverified",
+   "sources": [
+    "CALC",
+    "SMA",
+    "SG"
+   ],
+   "note": "Each rod runs in the middle of its own pair of crank wheels, so the bore centres are D − C apart. Both factory manuals give C = 66 mm and D = 186 mm, but Yamaha does not state the bore pitch itself, so this stays unverified. Pass 1 used 94 mm, which left no room for the centre cam chain; the model now uses 120 mm."
+  },
+  {
+   "id": "vangle",
+   "system": "head",
+   "label": "Included valve angle",
+   "value": "76° between intake and exhaust valves (38° each side of the bore axis)",
+   "status": "unverified",
+   "sources": [
+    "XSD"
+   ],
+   "note": "Forum statement comparing the XS650 (76°) with the Kawasaki Z1 (63°). The model uses 38° each side. Not published by Yamaha."
+  },
+  {
+   "id": "incline",
+   "system": "dims",
+   "label": "Cylinder incline",
+   "value": "Factory: 'parallel forward incline' (angle not published). The model uses 10° forward, estimated from side photos.",
+   "status": "unverified",
+   "sources": [
+    "SMA",
+    "SG"
+   ],
+   "note": "Both factory manuals describe the incline but give no angle. The 10° figure is a photo estimate, not a measurement."
+  },
+  {
+   "id": "engsize",
+   "system": "dims",
+   "label": "Engine overall size (approx.)",
+   "value": "Crankcase width about 15 in (381 mm) per Cycle World; about 16 in (406 mm) per a forum tape measure. Forum also gives about 14.5 in (368 mm) long and 21.5 in (546 mm) tall, top end about 12 in wide × 10 in front to back.",
+   "status": "unverified",
+   "sources": [
+    "CW",
+    "XSDIM"
+   ],
+   "note": "CONFLICT on the width (15 in vs about 16 in). The forum figures are rough tape measurements. The model is about 375 mm wide across the covers and 360 mm long."
+  },
+  {
+   "id": "bikedims",
+   "system": "dims",
+   "label": "Motorcycle dimensions (XS650E)",
+   "value": "Overall length 2,180 mm, width 835 mm, height 1,160 mm; wheelbase 1,435 mm; dry weight 212 kg",
+   "status": "unverified",
+   "sources": [
+    "SMA",
+    "SG"
+   ],
+   "note": "SG here is the XS650E page of the same manymanuals compilation (p.68), copied from the XS650E manual, so its agreement is close to a duplicate. The XS650SE page (p.153) gives 2,120 × 925 × 1,220 mm and 210 kg."
+  },
+  {
+   "id": "oilpumploc",
+   "system": "oil",
+   "label": "Oil pump location and drive",
+   "value": "The trochoid pump is mounted inside the right (clutch) cover. It is driven by a gear behind the primary drive gear on the right end of the crank; the same gear drives the tacho cable through a worm.",
+   "status": "verified",
+   "sources": [
+    "MXO",
+    "CMS"
+   ],
+   "note": "MikesXS overhaul steps 11, 18, 22 and 23. CMS shows the pump in the crankcase-cover diagram."
+  },
+  {
+   "id": "oilfilter",
+   "system": "oil",
+   "label": "Oil filters",
+   "value": "Two washable gauze filters: a round filter behind the screw-on cover at the front-lower right side, and a gauze sump strainer with a magnetic plate under the sump plate",
+   "status": "verified",
+   "sources": [
+    "MXO",
+    "SMA"
+   ],
+   "note": "MikesXS steps 10 and 23. The model shows the right-side gauze filter."
+  },
+  {
+   "id": "starterloc",
+   "system": "engine",
+   "label": "Starter motor",
+   "value": "Hitachi S108-35, 0.5 kW, Bendix drive. Bolted under the rear of the crankcase; drives the Bendix on the right via a crossover shaft and reduction gears beneath the gearbox sprocket.",
+   "status": "verified",
+   "sources": [
+    "SG",
+    "MXO"
+   ],
+   "note": "Motor type and output from SG p.159; location from MikesXS steps 15 and 18."
+  },
+  {
+   "id": "exhmount",
+   "system": "fuel",
+   "label": "Exhaust head-pipe mounting",
+   "value": "Each head pipe is held into its port by a flange on two studs with nuts, with a finned collar at the port",
+   "status": "unverified",
+   "sources": [
+    "MXO",
+    "WIKI"
+   ],
+   "note": "Read from the teardown photos and Wikipedia's photos; the stud size is not cross-checked."
+  },
+  {
+   "id": "badge",
+   "system": "engine",
+   "label": "Tuning-fork badge on the engine",
+   "value": "Not found on 1978 XS650E engine covers. The right cover carries raised YAMAHA lettering and the left generator cover carries YAMAHA lettering; the tuning-fork emblem appears on tank and side-panel badges, not on the engine",
+   "status": "unverified",
+   "sources": [
+    "MXO",
+    "XSCL"
+   ],
+   "note": "Checked against 22 Wikimedia Commons photos, the MikesXS teardown photos and thexscafe's left-cover photos. Because no tuning-fork badge was found on the engine, none is modelled."
+  },
+  {
+   "id": "cr_hist",
+   "system": "dims",
+   "label": "Compression ratio by engine",
+   "value": "1978-79 2F0 (XS650E/SE): 8.5:1. 1980-81 3G0/3G1/4M4/4N9 (XS650G/SG/H/SH): 8.7:1",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "SG",
+    "SGG"
+   ],
+   "note": "Shows where the 8.4:1 and 8.7:1 figures in secondary sources come from. 8.4:1 appears only in sites without a factory citation (WIKI, MCS, CC)."
   }
  ]
 }

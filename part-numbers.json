@@ -3,7 +3,7 @@
   "brand": "Yamaha",
   "model": "XS650E (XS650)",
   "years": "1978",
-  "footnote": "Yamaha OEM numbers for the 1978 XS650 USA (XS650D/E) fiche. ✓ verified = same number in the CMSNL fiche and the Yamaha USA catalogue; unverified = one parts list only. Verify fitment by engine number with a dealer.",
+  "footnote": "Yamaha OEM numbers for the 1978 XS650 USA (XS650D/E, engine E006501~) fiche. 'unverified' = found in one parts list only; 'verified' = same number in the CMSNL fiche and the Yamaha USA catalogue. Verify fitment by engine number with a dealer.",
   "sources": "CMSNL Yamaha XS650 1978 USA fiche (XS650D/E); Yamaha Motor Corporation USA parts catalogue, CRANK PISTON XS650D E E006501~ F (XS650E 1978) (crank/piston diagram only)"
  },
  "parts": {

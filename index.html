@@ -69,6 +69,13 @@
 
   <footer id="dock">
     <label class="slider"><span>Explode</span><input id="explode" type="range" min="0" max="1" step="0.001" value="0"></label>
+    <div id="soundBar" hidden>
+      <span id="rpmVal" class="rpm" aria-live="off">1230 rpm</span>
+      <button id="revBtn" class="pill rev" type="button" title="Blip the throttle (plays the recorded revs; key R)">⤴ Rev</button>
+      <button id="muteBtn" class="pill icon-pill" type="button" aria-pressed="false" title="Mute">🔊</button>
+      <input id="volSlider" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Engine volume">
+      <a id="sndCredit" href="https://www.youtube.com/watch?v=cs-Xjl4W1aM" target="_blank" rel="noopener" title="Real XS650 recording by リパーツRS (YouTube cs-Xjl4W1aM), CC BY 3.0, trimmed">Sound: リパーツRS · CC BY</a>
+    </div>
     <div class="btns">
       <button id="partsBtn" class="pill">☰ Parts</button>
       <button id="labBtn" class="pill">⛽ Carb lab</button>
