@@ -1,0 +1,827 @@
+{
+ "title": "Yamaha XS650E engine, 1978 (engine model 2F0)",
+ "compiled": "2026-12-09",
+ "rule": "'verified' means at least two independent sources agree. One source = 'unverified'. Conflicts are described in the note.",
+ "sources": [
+  {
+   "id": "SMA",
+   "title": "Yamaha XS650E (2F0) Service Manual, Chapter 7 Appendices: torque specifications and specifications (factory document; saved as src/sm_app.pdf)",
+   "urls": []
+  },
+  {
+   "id": "SHOP",
+   "title": "Yamaha XS650E Shop Manual, ch.4 Carburetion, specifications table (factory document; saved as src/shop.pdf)",
+   "urls": []
+  },
+  {
+   "id": "CMS",
+   "title": "CMSNL parts fiche: Yamaha XS650 1978 USA (XS650D/E, engine E006501~), 19 diagrams incl. B-08 carburetor setting grid (saved as src/cms/*.htm, src/cms_parts.tsv)",
+   "urls": [
+    "https://www.cmsnl.com/"
+   ]
+  },
+  {
+   "id": "YMUS",
+   "title": "Yamaha Motor Corporation, U.S.A. parts catalogue: 'CRANK PISTON XS650D E E006501~ F', headed 'XS650E (XS650) 1978' (saved as src/ymus/a08.htm)",
+   "urls": []
+  },
+  {
+   "id": "WIKI",
+   "title": "Wikipedia: Yamaha XS650 (saved as src/wiki.txt)",
+   "urls": [
+    "https://en.wikipedia.org/wiki/Yamaha_XS650"
+   ]
+  },
+  {
+   "id": "MCS",
+   "title": "motorcyclespecifications.com: Yamaha XS 650E (1978) specifications",
+   "urls": [
+    "https://motorcyclespecifications.com/yamaha-xs650-1978-specs/"
+   ]
+  },
+  {
+   "id": "MD",
+   "title": "moto-data.net: Yamaha XS 650E (1978) technical specifications (same text as MCS, not counted as a separate source)",
+   "urls": [
+    "https://www.moto-data.net/yamaha/xs-650e-1978"
+   ]
+  },
+  {
+   "id": "RL",
+   "title": "repairloader: 1974-1980 Yamaha XS650 Factory Service Manual Set, 213 pages (model/serial table and key specs)",
+   "urls": [
+    "https://www.repairloader.com/manual.php/a5965be"
+   ]
+  },
+  {
+   "id": "MLFR",
+   "title": "ManualsLib (FR): Yamaha XS650 Supplément au manuel d'atelier, p.16 (camshaft valve timing)",
+   "urls": [
+    "https://www.manualslib.fr/manual/348196/Yamaha-Xs650.html?page=16"
+   ]
+  },
+  {
+   "id": "XSF",
+   "title": "xs650.com forum: 'Valve timing question' (quotes the factory owner's manual: inlet opens 36° BTDC; Clymer says 47°)",
+   "urls": [
+    "https://www.xs650.com/threads/valve-timing-question-with-pics.12847/"
+   ]
+  },
+  {
+   "id": "Z1",
+   "title": "Z1 Enterprises: Connecting Rod Kit, 447 Type, OEM 447-11651-00 (130 mm centre-to-centre, 20 mm pin, 34 mm big end)",
+   "urls": [
+    "https://www.z1enterprises.com/yamaha-xs650-447-performance-connecting-rod-kit-oem-447-11651-00.html"
+   ]
+  },
+  {
+   "id": "MXS",
+   "title": "MikesXS: Yamaha XS650 256 vs 447 engines (447-type rod 130 mm, 20 mm pin; 256-type 136 mm, 22 mm pin)",
+   "urls": [
+    "https://www.mikesxs.net/blog/yamaha-xs650-256-vs-447-engines-what-the-numbers-mean-and-what-parts-interchange/"
+   ]
+  },
+  {
+   "id": "XSC",
+   "title": "thexscafe: XS650 High Ratio Primary Gears (original primary 27:72 = 2.66)",
+   "urls": [
+    "https://thexscafedotcom.wordpress.com/2012/09/02/xs650-high-ratio-primary-gears/"
+   ]
+  },
+  {
+   "id": "RPJ",
+   "title": "R-Pro-Company (JP): 二次減速比 (stock sprockets front 17T, rear 34T, secondary ratio 2.00)",
+   "urls": [
+    "https://www.j-bike.com/rabbit/news/news.php?id=1858"
+   ]
+  },
+  {
+   "id": "CALC",
+   "title": "Calculation from verified values",
+   "urls": []
+  }
+ ],
+ "specs": [
+  {
+   "id": "model",
+   "system": "engine",
+   "label": "Model / year used",
+   "value": "1978 Yamaha XS650E, engine model 2F0 (frame/engine I.D. from 2F0-000101)",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "RL",
+    "CMS",
+    "YMUS",
+    "MCS"
+   ],
+   "note": "The CMSNL 1978 USA fiche is titled 'XS650D/E'; Yamaha USA heads the same diagram 'XS650E (XS650) 1978'. Wikipedia's model history lists the XS-D as 1977 and the XS-E as 1978. This explorer uses the 1978 XS650E."
+  },
+  {
+   "id": "type",
+   "system": "engine",
+   "label": "Engine type",
+   "value": "Air-cooled, 4-stroke, SOHC parallel twin, 'parallel forward incline', 2 valves per cylinder",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "MCS",
+    "WIKI",
+    "RL"
+   ]
+  },
+  {
+   "id": "disp",
+   "system": "dims",
+   "label": "Displacement",
+   "value": "653 cc (39.85 cu in)",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "MCS",
+    "RL",
+    "CALC"
+   ],
+   "note": "π/4 × 75² × 74 × 2 = 653.45 cc. Wikipedia's infobox rounds to 654 cc."
+  },
+  {
+   "id": "bore",
+   "system": "dims",
+   "label": "Bore × stroke",
+   "value": "75 × 74 mm (2.953 × 2.913 in)",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "MCS",
+    "WIKI"
+   ]
+  },
+  {
+   "id": "cr",
+   "system": "dims",
+   "label": "Compression ratio",
+   "value": "8.5:1 (factory service manual, XS650E)",
+   "status": "unverified",
+   "sources": [
+    "SMA",
+    "RL"
+   ],
+   "note": "CONFLICT: the factory service manual (SMA) and the 1974-80 factory service manual set summary (RL) give 8.5:1 for the XS650E. Wikipedia, motorcyclespecifications.com and moto-data give 8.4:1. Shown as 8.5:1 because it is the factory figure, but only one independent factory source family supports it, so it is marked unverified."
+  },
+  {
+   "id": "start",
+   "system": "engine",
+   "label": "Starting",
+   "value": "Kick and electric starter",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "MCS"
+   ]
+  },
+  {
+   "id": "case",
+   "system": "engine",
+   "label": "Crankcase",
+   "value": "Unit construction with the gearbox; crankcase split horizontally; lower half is the wet-sump oil reservoir",
+   "status": "verified",
+   "sources": [
+    "WIKI",
+    "CMS"
+   ],
+   "note": "CMS C-03 lists one CRANKCASE ASSY 306-15100-03 (upper and lower halves)."
+  },
+  {
+   "id": "crank",
+   "system": "bottom",
+   "label": "Crankshaft",
+   "value": "Built-up 360° crankshaft (both crank pins in line, so both pistons rise and fall together); three roller main bearings plus one ball bearing",
+   "status": "verified",
+   "sources": [
+    "WIKI",
+    "SMA",
+    "MXS"
+   ],
+   "note": "SMA crank-bearing list: right end 30×70×19 ball bearing, others 32×68×17 roller bearings."
+  },
+  {
+   "id": "crankpin",
+   "system": "bottom",
+   "label": "Crank pin",
+   "value": "26 mm diameter × 65 mm long; crank-pin hole in the crank wheels 26 mm; big-end bearing: needle bearing",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "Z1"
+   ]
+  },
+  {
+   "id": "crankwidth",
+   "system": "bottom",
+   "label": "Crankshaft widths",
+   "value": "Width C 66 mm (single-cylinder crank-wheel pair); overall width D 186 mm; deflection limit 0.05 mm",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "bigend",
+   "system": "bottom",
+   "label": "Con-rod big-end side clearance",
+   "value": "0.15-0.4 mm",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "rod",
+   "system": "bottom",
+   "label": "Connecting rod",
+   "value": "447-type rod, 130 mm centre-to-centre (part 447-11651-00)",
+   "status": "verified",
+   "sources": [
+    "Z1",
+    "MXS",
+    "CMS",
+    "YMUS"
+   ],
+   "note": "Early 1970-73 (256-type) rods are about 136 mm with a 22 mm pin; the 1978 engine uses the 447-type rod (CMS/Yamaha USA list 447-11651-00)."
+  },
+  {
+   "id": "smallend",
+   "system": "bottom",
+   "label": "Rod small end / piston pin",
+   "value": "Small-end bore 20 mm; piston pin 20.0 mm OD × 61.0 mm long",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "Z1",
+    "MXS"
+   ]
+  },
+  {
+   "id": "cylmat",
+   "system": "top",
+   "label": "Cylinder",
+   "value": "Aluminium alloy with cast-iron sleeves",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "cylbore",
+   "system": "top",
+   "label": "Cylinder bore (std)",
+   "value": "75.00 +0.02/-0 mm; taper limit 0.05 mm; out-of-round limit 0.01 mm",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "piston",
+   "system": "top",
+   "label": "Piston",
+   "value": "Slightly domed aluminium piston with valve pockets; skirt clearance 0.050-0.055 mm; oversizes 75.25 / 75.50 / 75.75 / 76.00 mm",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "WIKI"
+   ]
+  },
+  {
+   "id": "pin",
+   "system": "top",
+   "label": "Piston pin",
+   "value": "20.0 mm OD × 61.0 mm long, with circlips",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "CMS",
+    "YMUS"
+   ],
+   "note": "CMS/Yamaha USA: PIN, PISTON 447-11633-00."
+  },
+  {
+   "id": "rings",
+   "system": "top",
+   "label": "Piston rings",
+   "value": "3 rings: top barrel ring 1.2 mm, 2nd taper ring 1.5 mm, oil ring with expander 2.8 mm; end gap installed top/2nd 0.2-0.4 mm, oil 0.3-0.9 mm",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "WIKI"
+   ]
+  },
+  {
+   "id": "head",
+   "system": "head",
+   "label": "Cylinder head",
+   "value": "Aluminium cylinder head, dome + squish combustion chamber",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "CMS"
+   ]
+  },
+  {
+   "id": "chamber",
+   "system": "head",
+   "label": "Combustion chamber volume",
+   "value": "44.18 cc (with Champion N-7Y plug)",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "hgasket",
+   "system": "head",
+   "label": "Head gasket thickness",
+   "value": "1.2 mm",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "valves",
+   "system": "head",
+   "label": "Valves",
+   "value": "2 per cylinder; head diameter IN 41 mm, EX 35 mm; face width 2.1 mm, seat width 1.3 mm, margin 1.3 mm (both)",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "stem",
+   "system": "head",
+   "label": "Valve stem / guide",
+   "value": "Stem 8.0 mm; stem-to-guide clearance IN 0.020-0.044 mm, EX 0.035-0.059 mm",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "vspring",
+   "system": "head",
+   "label": "Valve springs",
+   "value": "Inner + outer per valve; free length inner 42 mm, outer 42.55 mm; installed (closed) inner 35 mm, outer 37 mm",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "cam",
+   "system": "valvetrain",
+   "label": "Camshaft",
+   "value": "Single overhead camshaft with intake and exhaust lobes, driven by a single-row chain from the centre of the crankshaft; runs on 4 ball bearings (25×47×8 mm)",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "WIKI",
+    "CMS"
+   ]
+  },
+  {
+   "id": "camdims",
+   "system": "valvetrain",
+   "label": "Cam dimensions",
+   "value": "Cam height A: IN 39.99 ± 0.05 mm, EX 40.03 ± 0.05 mm; base circle B: IN 32.24 ± 0.05 mm, EX 32.30 ± 0.05 mm; lift C: IN 7.991 mm, EX 8.030 mm",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "timing_valve",
+   "system": "valvetrain",
+   "label": "Valve timing",
+   "value": "IN opens 36° BTDC, closes 68° ABDC (284°); EX opens 68° BBDC, closes 36° ATDC (284°); overlap 72°",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "MLFR",
+    "XSF"
+   ],
+   "note": "Earlier cams opened the intake at 47° BTDC (Clymer, quoted on XSF; Wikipedia mentions the 1973 change to a milder cam). The animation uses the 36/68 timing."
+  },
+  {
+   "id": "rocker",
+   "system": "valvetrain",
+   "label": "Rocker arms",
+   "value": "Rocker arms on 15 mm shafts (clearance 0.009-0.033 mm); lift ratio X:Y = 40 mm : 48.41 mm",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "valvelift",
+   "system": "valvetrain",
+   "label": "Valve lift (calculated)",
+   "value": "IN about 9.67 mm, EX about 9.72 mm at the valve (lobe lift × rocker ratio 48.41/40)",
+   "status": "unverified",
+   "sources": [
+    "CALC",
+    "SMA"
+   ],
+   "note": "Calculated; Yamaha does not publish valve lift for this cam."
+  },
+  {
+   "id": "lash",
+   "system": "valvetrain",
+   "label": "Valve clearance (cold)",
+   "value": "IN 0.10 mm, EX 0.15 mm (screw adjusters on the rocker arms)",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "RL"
+   ]
+  },
+  {
+   "id": "camchain",
+   "system": "valvetrain",
+   "label": "Cam chain",
+   "value": "Tsubakimoto BF05M, pitch 7.774 mm, 106 links; sprocket ratio 36/18 (2.000); spring-loaded tensioner",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "WIKI"
+   ]
+  },
+  {
+   "id": "prim",
+   "system": "clutch",
+   "label": "Primary reduction",
+   "value": "72/27 (2.666), spur gears",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "XSC"
+   ]
+  },
+  {
+   "id": "clutch",
+   "system": "clutch",
+   "label": "Clutch",
+   "value": "Wet multi-plate clutch, inner push type, screw push system",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "CMS"
+   ]
+  },
+  {
+   "id": "clutchplates",
+   "system": "clutch",
+   "label": "Clutch plates",
+   "value": "7 friction plates (3 mm) + 6 steel plates (1.4 mm); 6 springs, free length 34.6 mm",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "trans",
+   "system": "gearbox",
+   "label": "Transmission",
+   "value": "Constant-mesh 5-speed",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "RL",
+    "WIKI",
+    "MCS"
+   ]
+  },
+  {
+   "id": "gears",
+   "system": "gearbox",
+   "label": "Gear ratios",
+   "value": "1st 32/13 (2.461), 2nd 27/17 (1.588), 3rd 26/20 (1.300), 4th 23/21 (1.095), 5th 22/23 (0.956)",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "shift",
+   "system": "gearbox",
+   "label": "Shifting",
+   "value": "Cam drum, return type",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "kick",
+   "system": "engine",
+   "label": "Kick starter",
+   "value": "Bendix type",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "sec",
+   "system": "drive",
+   "label": "Secondary (final) drive",
+   "value": "Chain, 34/17 (2.0); front sprocket 17T, rear 34T",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "RPJ",
+    "CMS"
+   ],
+   "note": "CMS C-12: SPROCKET, DRIVE 17T 93855-17129."
+  },
+  {
+   "id": "oil",
+   "system": "oil",
+   "label": "Engine oil",
+   "value": "Wet sump; oil exchange 2.0 L (2.1 US qt), overhaul 2.5 L (2.6 US qt); Yamalube 4-cycle or SAE 20W-40 SE",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "MCS"
+   ],
+   "note": "MCS lists 2.5 L oil capacity."
+  },
+  {
+   "id": "oilpump",
+   "system": "oil",
+   "label": "Oil pump",
+   "value": "Trochoid pump; top clearance 0.10-0.18 mm, tip 0.03-0.09 mm, side 0.03-0.08 mm; 1.3 L/min at 1,000 rpm; bypass valve 1.0 kg/cm²",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "ign",
+   "system": "ignition",
+   "label": "Ignition",
+   "value": "Battery ignition with contact breakers (points), 2 sets (Hitachi); point gap 0.30-0.40 mm; condenser 0.22 µF",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "WIKI"
+   ],
+   "note": "Wikipedia: contact points pre-1980, TCI from 1980."
+  },
+  {
+   "id": "points",
+   "system": "ignition",
+   "label": "Contact-breaker point gap",
+   "value": "0.30-0.40 mm; dwell (cam closing angle) 93° ± 5°",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "timing",
+   "system": "ignition",
+   "label": "Ignition timing",
+   "value": "15° BTDC at 1,200 rpm",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "plug",
+   "system": "ignition",
+   "label": "Spark plug",
+   "value": "NGK BP7ES or Champion N-7Y; gap 0.7-0.8 mm",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "CMS",
+    "RL"
+   ],
+   "note": "CMS A-05 lists both plugs."
+  },
+  {
+   "id": "alt",
+   "system": "ignition",
+   "label": "AC generator",
+   "value": "14 V, 11 A at 2,000 rpm",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "intake",
+   "system": "fuel",
+   "label": "Air cleaner",
+   "value": "Dry foam-rubber element, 2 pcs",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "carb",
+   "system": "carb",
+   "label": "Carburetors",
+   "value": "2 × Mikuni BS38, 38 mm constant-velocity (vacuum-piston) carburetors; I.D. mark 2F00",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "CMS",
+    "MCS",
+    "SHOP"
+   ]
+  },
+  {
+   "id": "carbtype",
+   "system": "carb",
+   "label": "Carburetor type",
+   "value": "Mikuni BS38 CV carburetor: engine vacuum lifts the slide (piston) through a diaphragm",
+   "status": "verified",
+   "sources": [
+    "SHOP",
+    "SMA"
+   ]
+  },
+  {
+   "id": "cvwork",
+   "system": "carb",
+   "label": "How the CV slide works",
+   "value": "A hole in the slide admits vacuum to the chamber above the diaphragm; rising vacuum lifts the slide against its spring, keeping air speed through the venturi roughly constant",
+   "status": "unverified",
+   "sources": [
+    "SHOP"
+   ]
+  },
+  {
+   "id": "mj",
+   "system": "carb",
+   "label": "Main jet",
+   "value": "#135",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "SHOP",
+    "CMS"
+   ]
+  },
+  {
+   "id": "aj",
+   "system": "carb",
+   "label": "Air jet",
+   "value": "#140",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "pj",
+   "system": "carb",
+   "label": "Pilot jet",
+   "value": "#27.5",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "SHOP",
+    "CMS"
+   ]
+  },
+  {
+   "id": "nj",
+   "system": "carb",
+   "label": "Needle jet",
+   "value": "Z-2",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "SHOP",
+    "CMS"
+   ]
+  },
+  {
+   "id": "jn",
+   "system": "carb",
+   "label": "Jet needle",
+   "value": "502-3",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "SHOP",
+    "CMS"
+   ],
+   "note": "The CMSNL grid column is headed 'Needle Jet/Jet Needle-Clip Position' with value 'Z-2 / 502-3'. The needle clip position is not stated separately, so no clip position is given."
+  },
+  {
+   "id": "tv",
+   "system": "carb",
+   "label": "Throttle valve (slide)",
+   "value": "#120",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "CMS"
+   ]
+  },
+  {
+   "id": "ps",
+   "system": "carb",
+   "label": "Pilot (mixture) screw",
+   "value": "2¼ turns out",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "CMS"
+   ]
+  },
+  {
+   "id": "starterjet",
+   "system": "carb",
+   "label": "Starter jet",
+   "value": "GS1 #80, GS2 0.5",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "SHOP"
+   ]
+  },
+  {
+   "id": "fuellevel",
+   "system": "carb",
+   "label": "Fuel level",
+   "value": "24 ± 1 mm above the gasket surface",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "SHOP",
+    "CMS"
+   ]
+  },
+  {
+   "id": "seat",
+   "system": "carb",
+   "label": "Fuel (inlet) valve seat",
+   "value": "2 mm",
+   "status": "unverified",
+   "sources": [
+    "SHOP"
+   ]
+  },
+  {
+   "id": "idle",
+   "system": "carb",
+   "label": "Idle speed",
+   "value": "1,200 rpm (CMSNL grid: 1,200 ± 50 rpm)",
+   "status": "verified",
+   "sources": [
+    "SMA",
+    "CMS",
+    "RL"
+   ]
+  },
+  {
+   "id": "sync",
+   "system": "carb",
+   "label": "Carburetor synchronization",
+   "value": "Vacuum synchronization: both carburetors give the same vacuum reading",
+   "status": "unverified",
+   "sources": [
+    "SMA"
+   ]
+  },
+  {
+   "id": "power",
+   "system": "perf",
+   "label": "Claimed power",
+   "value": "53 hp (39.5 kW) at 7,200 rpm",
+   "status": "unverified",
+   "sources": [
+    "MCS",
+    "WIKI"
+   ],
+   "note": "Both give 53 hp, but Wikipedia says 7,000 rpm. moto-data repeats MCS."
+  },
+  {
+   "id": "torque",
+   "system": "perf",
+   "label": "Claimed torque",
+   "value": "54 Nm (5.5 kgf·m) at 6,800 rpm",
+   "status": "unverified",
+   "sources": [
+    "MCS"
+   ]
+  }
+ ]
+}

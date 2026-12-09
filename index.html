@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yamaha XS650 Engine Explorer (1978 XS650E)</title>
+<meta name="description" content="Interactive 3D teardown of the 1978 Yamaha XS650E engine: 360° parallel twin, SOHC with rocker arms, wet multi-plate clutch, 5-speed gearbox and a Mikuni BS38 carburetor lab, with sourced specs and Yamaha part numbers.">
+<meta name="theme-color" content="#0d0f12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas>
+  <header id="top">
+    <div class="brand"><span class="dot"></span><div><b>Yamaha XS650E</b><small>1978 · 360° parallel twin · SOHC · teardown</small></div></div>
+    <div class="seg" id="gear" role="group" aria-label="Transmission gear">
+      <button data-g="N">N</button><button data-g="1" class="on">1</button><button data-g="2">2</button><button data-g="3">3</button><button data-g="4">4</button><button data-g="5">5</button>
+    </div>
+  </header>
+
+  <div id="isoBar" hidden>
+    <button id="backBtn" class="pill strong">← Exit</button>
+    <span id="isoName"></span>
+    <button id="isoDimBtn" class="pill dim-btn" type="button">Make Transparent</button>
+  </div>
+
+  <aside id="info" hidden>
+    <div class="grab" role="separator" aria-label="Drag to resize the sheet"></div>
+    <div class="infoHead">
+      <div><small id="infoSys"></small><h2 id="infoName"></h2></div>
+      <div class="infoActions">
+        <button id="dimBtn" class="pill dim-btn" type="button" aria-pressed="false" title="See through this part (15% opacity)">Make Transparent</button>
+        <button id="isoBtn" class="pill iso-btn" type="button" aria-pressed="false" title="Fade every other part (5% opacity) so this one stands out. When isolated, this becomes Show all.">Isolate</button>
+        <button class="pill sheetSize" type="button" title="Sheet size: Small. Tap to cycle Small / Half / Full.">Small</button>
+        <button id="infoClose" class="icon" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <p id="infoFn"></p>
+    <div id="infoSpecs"></div>
+    <div id="infoSrc"></div>
+  </aside>
+
+  <aside id="list" hidden>
+    <div class="grab" role="separator" aria-label="Drag to resize the sheet"></div>
+    <div class="infoHead"><h2>Parts</h2>
+      <div class="infoActions">
+        <button class="pill sheetSize" type="button" title="Sheet size: Small. Tap to cycle Small / Half / Full.">Small</button>
+        <button id="listClose" class="icon" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <input id="search" type="search" placeholder="Search parts or part numbers…" autocomplete="off">
+    <p class="pn-foot" id="pnFoot">Yamaha OEM numbers for the 1978 XS650 (USA) parts fiche, XS650D/E. Verify fitment by engine number with a dealer.</p>
+    <div id="listBody"></div>
+  </aside>
+
+  <section id="lab" hidden>
+    <div class="infoHead"><div><small>Mikuni BS38 · right carb, body see-through</small><h2>Carb lab</h2></div>
+      <div><button id="labMin" class="icon" aria-label="Minimise">▁</button><button id="labClose" class="icon" aria-label="Close">✕</button></div></div>
+    <div class="labCtl">
+      <label class="slider"><span>Throttle <b id="thrVal">0%</b></span><input id="throttle" type="range" min="0" max="1" step="0.01" value="0"></label>
+      <div class="btns"><button id="snapBtn" class="pill">⚡ Snap throttle</button><button id="chokeBtn" class="pill">Choke</button><button id="flowBtn" class="pill active">Flow</button></div>
+      <div id="labMeters"></div>
+    </div>
+    <div id="labTabs"></div>
+    <div id="labText"></div>
+  </section>
+
+  <footer id="dock">
+    <label class="slider"><span>Explode</span><input id="explode" type="range" min="0" max="1" step="0.001" value="0"></label>
+    <div class="btns">
+      <button id="partsBtn" class="pill">☰ Parts</button>
+      <button id="labBtn" class="pill">⛽ Carb lab</button>
+      <button id="crankBtn" class="pill">▶ Run engine</button>
+      <button id="askBtn" class="pill" type="button" title="Ask about a part, or hold V to talk">🎤 Ask</button>
+      <button id="specBtn" class="pill">Specs</button>
+      <button id="resetBtn" class="pill">Reset</button>
+      <button id="qualityBtn" class="pill">◆ High quality</button>
+    </div>
+  </footer>
+
+  <div id="specSheet" hidden>
+    <div class="sheet">
+      <div class="infoHead"><h2>Spec sheet</h2><button id="specClose" class="icon" aria-label="Close">✕</button></div>
+      <p class="muted">A value is <span class="badge ok">✓ verified</span> only when at least two independent sources agree. A value with one source is <span class="badge warn">⚠ unverified</span>. </p>
+      <div id="specTable"></div>
+    </div>
+  </div>
+
+  <div id="banners">
+    <button type="button" id="isoBanner" class="banner iso" hidden>
+      <span id="isoBannerText"></span>
+      <span class="banner-x">Exit</span>
+    </button>
+    <div id="dimBanner" class="banner dim" hidden>
+      <button type="button" id="dimBannerText" class="banner-msg"></button>
+      <button type="button" id="undimAllBtn" class="banner-x">Undo all</button>
+    </div>
+  </div>
+
+  <aside id="askPanel" hidden>
+    <div class="infoHead">
+      <div><small>Ask the engine</small><h2>Voice &amp; text</h2></div>
+      <div class="infoActions">
+        <button id="askMute" class="pill" type="button" aria-pressed="true" title="Spoken replies. Mute is on by default.">Muted</button>
+        <button id="askClose" class="icon" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <p id="askSupport" class="muted" hidden></p>
+    <form id="askForm" class="ask-row">
+      <button id="askMic" class="pill ask-mic" type="button" title="Hold to talk">🎤</button>
+      <input id="askInput" type="text" placeholder="What is this? What does it do? How do I remove it?" autocomplete="off" enterkeyhint="send">
+      <button type="submit" class="pill ask-go">Ask</button>
+    </form>
+    <p id="askLive" class="ask-live" hidden></p>
+    <p class="muted ask-hint">Hold V to talk · or type a question. “This” or “it” means the selected part.</p>
+    <div id="askAnswer" hidden>
+      <div class="ask-q"></div>
+      <div class="ask-a"></div>
+      <div class="ask-offline" hidden>offline answer</div>
+    </div>
+  </aside>
+  <div id="hint">Right-drag to orbit · left-drag to pan · pinch or scroll to zoom · tap a part to select it · Ask or hold V to question a part · Isolate to fade everything else · Make Transparent to see through a part</div>
+  <div id="loading">Loading engine…</div>
+</div>
+<script>
+window.GS_ASK = window.GS_ASK || {};
+if (window.GS_ASK.endpoint == null) window.GS_ASK.endpoint = '/api/ask';
+</script>
+<script src="pn-catalog.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
