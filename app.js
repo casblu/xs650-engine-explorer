@@ -833,7 +833,12 @@ const grid = new THREE.Mesh(new THREE.CircleGeometry(30, 72), new THREE.MeshStan
 grid.rotation.x = -Math.PI / 2; grid.position.y = -7.8;   // floor below the head pipes (about 198 mm under the crank) grid.receiveShadow = true; scene.add(grid);
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 500);
 const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 3; controls.maxDistance = 120;
-controls.mouseButtons.LEFT = THREE.MOUSE.PAN; controls.mouseButtons.RIGHT = THREE.MOUSE.ROTATE;
+controls.mouseButtons.LEFT = THREE.MOUSE.PAN; controls.mouseButtons.MIDDLE = THREE.MOUSE.ROTATE; controls.mouseButtons.RIGHT = -1;
+// Middle-click starts browser autoscroll on Windows/Linux (and can paste on Linux). Block that on the canvas so middle-drag orbit stays clean.
+function blockMiddleAutoscroll(e) { if (e.button === 1) e.preventDefault(); }
+canvas.addEventListener('mousedown', blockMiddleAutoscroll);
+canvas.addEventListener('auxclick', blockMiddleAutoscroll);
+canvas.addEventListener('pointerdown', blockMiddleAutoscroll);
 const root = new THREE.Group(); scene.add(root);
 // ---- quality (High: soft shadows + GTAO ambient occlusion, Low: plain render for phones)
 let composer = null, gtao = null;
@@ -913,7 +918,21 @@ function sndUI() { const bar = document.getElementById('soundBar'); if (!bar) re
   const rb = document.getElementById('revBtn'); if (rb) rb.disabled = !SND.on || !SND.revBuf; }
 root.scale.setScalar(1 / 25.4); root.add(labGroup);
 parts.forEach(p => root.add(p.obj));
+const HOME_OFFSET = v3(30, 7.8, 26.5); // camera offset from the orbit pivot; same framing as the previous home view
 const HOME = { pos: v3(30, 12, 26), target: v3(0, 4.2, -0.5) };
+function engineBounds() {
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3();
+  parts.forEach(p => { if (p.obj) box.expandByObject(p.obj); });
+  return box;
+}
+function syncHome() {
+  const box = engineBounds();
+  if (box.isEmpty()) return HOME;
+  box.getCenter(HOME.target);
+  HOME.pos.copy(HOME.target).add(HOME_OFFSET);
+  return HOME;
+}
 const LABVIEW = () => { const c = CARB.R.clone().divideScalar(25.4); const m = innerWidth <= 720; return { pos: c.clone().add(m ? v3(13, 1.5, 3) : v3(10.5, 2.5, 4.5)), target: c.clone().add(m ? v3(-0.6, -2.2, 0) : v3(-0.8, -0.8, 2.0)) }; };
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 50 : 38; camera.updateProjectionMatrix();
   if (composer) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); } }
@@ -931,7 +950,7 @@ function frameObject(obj) {
   const shift = innerWidth <= 720 ? up.multiplyScalar(-halfH * 0.42) : right.multiplyScalar(halfH * camera.aspect * 0.28);
   flyTo(pos.add(shift), s.center.clone().add(shift));
 }
-function home(instant) { const H = HOME; const p = H.pos.clone(); if (camera.aspect < 1) p.multiplyScalar(1.3); if (instant) { camera.position.copy(p); controls.target.copy(H.target); } else flyTo(p, H.target.clone()); }
+function home(instant) { const H = syncHome(); const p = H.target.clone().add(H.pos.clone().sub(H.target).multiplyScalar(camera.aspect < 1 ? 1.3 : 1)); if (instant) { camera.position.copy(p); controls.target.copy(H.target); controls.update(); } else flyTo(p, H.target.clone()); }
 
 // ---------- UI ----------
 let SPEC = null; const specById = {}; const srcById = {};
@@ -1179,8 +1198,8 @@ $('#dimBannerText').onclick = () => { if (dimmed.size === 1) toggleDim([...dimme
 $('#undimAllBtn').onclick = e => { e.stopPropagation(); undimAll(); };
 $('#resetBtn').onclick = () => { if (state.lab) setLab(false); dimmed.clear(); isolated = null; state.explode = 0; $('#explode').value = 0; state.spinning = false; sndStop(); $('#crankBtn').textContent = '▶ Run engine'; $('#crankBtn').classList.remove('active'); state.theta = 22 * DEG; updateKinematics(); applyTransforms(); showAll(true); home(); refreshAllVisuals(); syncDimIsoUI(); buildList(); };
 $('#explode').addEventListener('input', e => { state.explode = +e.target.value; applyTransforms();
-  if (!isolated && !camAnim && !state.lab ) { const want = HOME.pos.distanceTo(HOME.target) * (camera.aspect < 1 ? 1.3 : 1) * (1 + 0.95 * state.explode), d = camera.position.distanceTo(controls.target);
-    const t = v3(0, 4.2 + 4.5 * state.explode, -0.5); const dirc = camera.position.clone().sub(controls.target);
+  if (!isolated && !camAnim && !state.lab ) { syncHome(); const want = HOME.pos.distanceTo(HOME.target) * (camera.aspect < 1 ? 1.3 : 1) * (1 + 0.95 * state.explode), d = camera.position.distanceTo(controls.target);
+    const t = HOME.target.clone(); const dirc = camera.position.clone().sub(controls.target);
     controls.target.copy(t); camera.position.copy(t).add(dirc.setLength(Math.max(d, want))); } });
 $('#crankBtn').onclick = () => { state.spinning = !state.spinning; $('#crankBtn').textContent = state.spinning ? (innerWidth <= 720 ? '❚❚ Stop' : '❚❚ Stop engine') : '▶ Run engine'; $('#crankBtn').classList.toggle('active', state.spinning); if (state.spinning) sndStart(); else sndStop(); };
 $('#revBtn').onclick = () => sndRev();
@@ -1293,7 +1312,7 @@ async function init() {
   if (new URLSearchParams(location.search).has('lab')) setLab(true);
   requestAnimationFrame(tick);
 }
-window.__gs = { SND, sndRev, lodUpdate, detailMeshes, parts, byId, isolate, showAll, selectPart, camera, controls, toggleDim, undimAll, exitIsolate, clearSelection, sheetCtl, get isolated() { return isolated; }, get selected() { return selected; }, dimmed, state, CST, QUALITY, setLab, renderChapter, setThrottle, view: (p, t) => { camAnim = null; camera.position.set(...p); controls.target.set(...t); controls.update(); }, setQuality: l => { QUALITY.level = l; applyQuality(); }, setExplode: k => { const el = $('#explode'); el.value = k; el.dispatchEvent(new Event('input')); }, step: (n = 1, d = 0.05) => { for (let i = 0; i < n; i++) { state.theta += d; updateKinematics(d); } applyTransforms(); }, renderer };
+window.__gs = { SND, sndRev, lodUpdate, detailMeshes, parts, byId, isolate, showAll, selectPart, camera, controls, toggleDim, undimAll, exitIsolate, clearSelection, sheetCtl, get isolated() { return isolated; }, get selected() { return selected; }, dimmed, state, CST, QUALITY, setLab, renderChapter, setThrottle, view: (p, t) => { camAnim = null; camera.position.set(...p); controls.target.set(...t); controls.update(); }, setQuality: l => { QUALITY.level = l; applyQuality(); }, setExplode: k => { const el = $('#explode'); el.value = k; el.dispatchEvent(new Event('input')); }, step: (n = 1, d = 0.05) => { for (let i = 0; i < n; i++) { state.theta += d; updateKinematics(d); } applyTransforms(); }, renderer, engineBounds, home };
 init();
 // ---------- Ask-the-engine: synonyms (1978 Yamaha XS650E) ----------
 // Tightening torques are intentionally omitted: none are in specs.json. Do not invent them.
