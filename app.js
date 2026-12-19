@@ -7,6 +7,7 @@ import { EffectComposer } from './vendor/postprocessing/EffectComposer.js';
 import { RenderPass } from './vendor/postprocessing/RenderPass.js';
 import { GTAOPass } from './vendor/postprocessing/GTAOPass.js';
 import { OutputPass } from './vendor/postprocessing/OutputPass.js';
+import { installPartMenu } from './part-menu.js';
 
 // Yamaha XS650E (1978, USA; engine model 2F0) engine explorer.
 // Model units: millimetres. World axes: +X = right side of the bike, +Y = up, +Z = forward. root is scaled 1/25.4 (scene in inches).
@@ -1263,10 +1264,14 @@ function renderSpecTable() {
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 const TAP_PX = 10, TAP_MS = 650;
 let down = null;
-canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+canvas.addEventListener('pointerdown', e => {
+  if (e.button !== 0) { down = null; return; }
+  down = { x: e.clientX, y: e.clientY, t: performance.now(), button: 0 };
+});
 canvas.addEventListener('pointercancel', () => { down = null; });
 canvas.addEventListener('pointerup', e => {
-  if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); const dt = performance.now() - down.t; down = null;
+  if (e.button !== 0 || !down || down.button !== 0) return;
+  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); const dt = performance.now() - down.t; down = null;
   if (moved > TAP_PX || dt > TAP_MS) return;
   const hit = pick(e);
   if (hit) { if (isolated === hit && selected === hit) frameObject(byId[hit].obj); else selectPart(hit); }
@@ -1279,6 +1284,15 @@ function pick(e) {
   const hits = ray.intersectObjects(parts.filter(p => p.obj.visible).map(p => p.obj), true).filter(h => !(state.lab && ghostable.has(h.object.userData.partId)));
   return hits.length ? hits[0].object.userData.partId : null;
 }
+const partMenu = installPartMenu({
+  canvas, pick,
+  partName: id => byId[id]?.name || '',
+  partOem: id => pnNumber(pnRec(id)),
+  isDimmed: id => dimmed.has(id),
+  isIsolated: id => isolated === id,
+  toggleDim, isolate, exitIsolate,
+});
+window.__gsPartMenu = partMenu;
 const hoverMats = new Map();
 function setHover(id) {
   if (hovered) byId[hovered]?.obj.children.forEach(m => { if (hoverMats.has(m)) { m.material = hoverMats.get(m); hoverMats.delete(m); } });
