@@ -128,7 +128,42 @@
       <div class="ask-offline" hidden>offline answer</div>
     </div>
   </aside>
-  <div id="hint">Middle-drag to orbit · left-drag to pan · pinch or scroll to zoom · tap a part to select it · Ask or hold V to question a part · Isolate to fade everything else · Make Transparent to see through a part</div>
+  <div id="partMenu" hidden role="menu" aria-label="Part menu">
+    <div class="partMenuHead" id="partMenuName"></div>
+    <button type="button" role="menuitem" id="partMenuDim">Transparent</button>
+    <button type="button" role="menuitem" id="partMenuIso">Isolate</button>
+    <button type="button" role="menuitem" id="partMenuPhotos">Photos</button>
+  </div>
+
+  <div id="photoGal" hidden>
+    <div class="photoSheet" role="dialog" aria-modal="true" aria-labelledby="photoGalTitle">
+      <div class="infoHead">
+        <div><small>Real photographs</small><h2 id="photoGalTitle"></h2></div>
+        <div class="infoActions">
+          <span id="photoGalCount" class="muted"></span>
+          <button id="photoGalClose" class="icon" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <p id="photoGalStatus" class="muted"></p>
+      <div id="photoGrid"></div>
+      <div id="photoGalLinks" class="photoLinks"></div>
+    </div>
+  </div>
+
+  <div id="photoLight" hidden>
+    <button type="button" id="photoLightPrev" class="photoNav" aria-label="Previous photo">‹</button>
+    <figure>
+      <img id="photoLightImg" alt="">
+      <figcaption>
+        <div id="photoLightCap"></div>
+        <div id="photoLightSrc" class="muted"></div>
+      </figcaption>
+    </figure>
+    <button type="button" id="photoLightNext" class="photoNav" aria-label="Next photo">›</button>
+    <button type="button" id="photoLightClose" class="icon photoLightClose" aria-label="Close">✕</button>
+  </div>
+
+  <div id="hint">Middle-drag to orbit · left-drag to pan · pinch or scroll to zoom · tap a part to select it · right-click or right-hold a part for the menu · Ask or hold V to question a part · Isolate to fade everything else · Make Transparent to see through a part</div>
   <div id="loading">Loading engine…</div>
 </div>
 <script>

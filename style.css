@@ -157,6 +157,42 @@ body.has-iso #banners{top:calc(108px + env(safe-area-inset-top))}
 /* XS650: keep long part-number notes from forcing a horizontal scrollbar in the info panel */
 #info,#info *{overflow-wrap:break-word}
 
+/* Right-click part menu */
+#partMenu{position:fixed;z-index:30;min-width:220px;max-width:min(320px,calc(100vw - 16px));background:#14171c;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.45);padding:6px;display:flex;flex-direction:column;gap:2px}
+#partMenu[hidden]{display:none}
+.partMenuHead{padding:10px 12px 8px;font-weight:800;font-size:14.5px;line-height:1.3;color:var(--txt);border-bottom:1px solid var(--line);margin-bottom:4px}
+#partMenu button{border:0;background:none;text-align:left;padding:9px 12px;border-radius:8px;font-weight:600;color:var(--txt)}
+#partMenu button:hover,#partMenu button:focus-visible{background:rgba(255,255,255,.08);outline:none}
+#partMenu button.on{color:var(--acc)}
+
+/* Real-photo gallery */
+#photoGal{position:absolute;inset:0;background:rgba(0,0,0,.62);z-index:24;display:flex;align-items:center;justify-content:center;padding:14px 14px calc(14px + var(--nf-safe)) 14px}
+#photoGal[hidden]{display:none}
+.photoSheet{background:#14171c;border:1px solid var(--line);border-radius:18px;max-width:980px;width:100%;max-height:100%;overflow:auto;padding:16px 18px}
+#photoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0 14px}
+.photoTile{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:12px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;min-height:0}
+.photoTile img{width:100%;height:120px;object-fit:cover;display:block;background:#0d0f12}
+.photoTile span{display:block;padding:7px 8px 8px;font-size:11.5px;color:var(--mut);line-height:1.3;max-height:3.6em;overflow:hidden}
+.photoLinks{display:flex;flex-wrap:wrap;gap:10px 14px;border-top:1px solid var(--line);padding-top:10px}
+.photoLinks a{color:#8fc3ff;text-decoration:none;font-size:13px}
+#photoLight{position:absolute;inset:0;background:rgba(0,0,0,.88);z-index:26;display:flex;align-items:center;justify-content:center;gap:8px;padding:18px}
+#photoLight[hidden]{display:none}
+#photoLight figure{margin:0;max-width:min(1100px,calc(100% - 120px));max-height:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+#photoLight img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:10px;background:#0d0f12}
+#photoLight figcaption{text-align:center;max-width:720px}
+#photoLightCap{font-weight:700}
+#photoLightSrc a{color:#8fc3ff}
+.photoNav{border:0;background:rgba(255,255,255,.08);color:#fff;width:44px;height:44px;border-radius:50%;font-size:28px;line-height:1;flex:none}
+.photoLightClose{position:absolute;top:14px;right:14px}
+@media (max-width:720px){
+  #photoGrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .photoTile img{height:96px}
+  #photoLight{padding:10px}
+  #photoLight figure{max-width:calc(100% - 8px)}
+  .photoNav{position:absolute;bottom:18px}
+  #photoLightPrev{left:18px}#photoLightNext{right:18px}
+}
+
 /* XS650: desktop info panel header stacks the title above the action buttons so long part names are not squeezed into a narrow column */
 @media (min-width:721px){ #info .infoHead{flex-wrap:wrap} #info .infoHead>div:first-child{flex:1 1 100%} #info .infoActions{flex:1 1 100%;justify-content:flex-end} }
 /* XS650: keep the isolate/transparent banner behind the side panels so it never covers the info-panel title */

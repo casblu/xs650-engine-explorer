@@ -1,0 +1,1921 @@
+{
+  "photos": [
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Engine_XS650_1978.jpg/500px-Engine_XS650_1978.jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/8/82/Engine_XS650_1978.jpg",
+      "caption": "1978 Yamaha XS650 engine, right side, showing the clutch cover, cylinder, head and carbs",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Engine_XS650_1978.jpg",
+      "credit": "Joakoe, Public domain",
+      "parts": [
+        "cover-right",
+        "oil-filter",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-R",
+        "header-R",
+        "header-L",
+        "kick-lever",
+        "carb-body",
+        "carb-left",
+        "intake-R",
+        "intake-L",
+        "boot-R",
+        "boot-L",
+        "case-upper",
+        "case-lower",
+        "advance-housing",
+        "oil-filter",
+        "kick-lever"
+      ],
+      "groups": [
+        "engine",
+        "engine-right",
+        "top-end",
+        "carb",
+        "clutch",
+        "oil"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Point_Ignition.JPG/500px-Point_Ignition.JPG",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/6/67/Point_Ignition.JPG",
+      "caption": "Yamaha XS650 contact-breaker (points) assembly on the left side of the cylinder head",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Point_Ignition.JPG",
+      "credit": "Pwiszowaty, CC BY-SA 3.0",
+      "parts": [
+        "breaker-housing",
+        "head",
+        "cam",
+        "cam-cover"
+      ],
+      "groups": [
+        "ignition",
+        "ignition-points",
+        "top-end"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Advance_mechanism.JPG/500px-Advance_mechanism.JPG",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/0/02/Advance_mechanism.JPG",
+      "caption": "Yamaha XS650 ignition advance mechanism on the right side of the cylinder head",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Advance_mechanism.JPG",
+      "credit": "Pwiszowaty, CC BY-SA 3.0",
+      "parts": [
+        "advance-housing",
+        "head",
+        "cam",
+        "cyl-block"
+      ],
+      "groups": [
+        "ignition",
+        "ignition-advance",
+        "top-end"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Oil_cooler.JPG/500px-Oil_cooler.JPG",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/2/28/Oil_cooler.JPG",
+      "caption": "Yamaha XS650 engine, left/front view of the cylinder head, barrel and generator cover",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Oil_cooler.JPG",
+      "credit": "Pwiszowaty, CC BY-SA 3.0",
+      "parts": [
+        "head",
+        "cyl-block",
+        "cam-cover",
+        "cover-gen",
+        "cover-left",
+        "header-L",
+        "plug-L",
+        "case-upper"
+      ],
+      "groups": [
+        "engine",
+        "engine-left",
+        "top-end",
+        "generator"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Silver_Yamaha_650.JPG/500px-Silver_Yamaha_650.JPG",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Silver_Yamaha_650.JPG",
+      "caption": "Yamaha XS650, left side, showing the generator cover, cylinder, head and exhaust",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Silver_Yamaha_650.JPG",
+      "credit": "Alf van Beem, CC0",
+      "parts": [
+        "cover-left",
+        "cover-gen",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-L",
+        "header-L",
+        "header-R",
+        "carb-left",
+        "carb-body",
+        "intake-L",
+        "intake-R",
+        "boot-L",
+        "boot-R",
+        "case-upper",
+        "case-lower",
+        "shift-shaft",
+        "front-sprocket",
+        "kick-lever"
+      ],
+      "groups": [
+        "engine",
+        "engine-left",
+        "top-end",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Orange_Yamaha_XS650.JPG/500px-Orange_Yamaha_XS650.JPG",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Orange_Yamaha_XS650.JPG",
+      "caption": "Yamaha XS650, right side, showing the clutch cover, cylinder, carbs and exhaust headers",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Orange_Yamaha_XS650.JPG",
+      "credit": "AlfvanBeem, CC0",
+      "parts": [
+        "cover-right",
+        "oil-filter",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-R",
+        "header-R",
+        "header-L",
+        "kick-lever",
+        "carb-body",
+        "carb-left",
+        "intake-R",
+        "intake-L",
+        "boot-R",
+        "boot-L",
+        "case-upper",
+        "case-lower",
+        "advance-housing"
+      ],
+      "groups": [
+        "engine",
+        "engine-right",
+        "top-end",
+        "carb",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Yamaha_img_2218.jpg/500px-Yamaha_img_2218.jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/0/00/Yamaha_img_2218.jpg",
+      "caption": "Yamaha XS650, left side view of the engine, generator cover and exhaust",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Yamaha_img_2218.jpg",
+      "credit": "Rama, CC BY-SA 2.0 fr",
+      "parts": [
+        "cover-left",
+        "cover-gen",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-L",
+        "header-L",
+        "header-R",
+        "carb-left",
+        "carb-body",
+        "intake-L",
+        "intake-R",
+        "boot-L",
+        "boot-R",
+        "case-upper",
+        "case-lower",
+        "shift-shaft",
+        "front-sprocket",
+        "kick-lever"
+      ],
+      "groups": [
+        "engine",
+        "engine-left",
+        "top-end",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Yamaha_img_2219.jpg/500px-Yamaha_img_2219.jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Yamaha_img_2219.jpg",
+      "caption": "Yamaha XS650, left side, engine covers, cylinder and exhaust",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Yamaha_img_2219.jpg",
+      "credit": "Rama, CC BY-SA 2.0 fr",
+      "parts": [
+        "cover-left",
+        "cover-gen",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-L",
+        "header-L",
+        "header-R",
+        "carb-left",
+        "carb-body",
+        "intake-L",
+        "intake-R",
+        "boot-L",
+        "boot-R",
+        "case-upper",
+        "case-lower",
+        "shift-shaft",
+        "front-sprocket",
+        "kick-lever"
+      ],
+      "groups": [
+        "engine",
+        "engine-left",
+        "top-end",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Yamaha_img_2227.jpg/500px-Yamaha_img_2227.jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Yamaha_img_2227.jpg",
+      "caption": "Yamaha XS650, front three-quarter view with the engine and exhaust headers visible",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Yamaha_img_2227.jpg",
+      "credit": "Rama, CC BY-SA 2.0 fr",
+      "parts": [
+        "cover-left",
+        "cover-gen",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-L",
+        "header-L",
+        "header-R",
+        "carb-left",
+        "carb-body",
+        "intake-L",
+        "intake-R",
+        "boot-L",
+        "boot-R",
+        "case-upper",
+        "case-lower",
+        "shift-shaft",
+        "front-sprocket",
+        "kick-lever",
+        "header-R",
+        "cyl-block",
+        "head"
+      ],
+      "groups": [
+        "engine",
+        "engine-left",
+        "top-end",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Yamaha_XS_650_mg_4897.jpg/500px-Yamaha_XS_650_mg_4897.jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Yamaha_XS_650_mg_4897.jpg",
+      "caption": "Yamaha XS650 engine close-up, right side: clutch cover, oil-filter cover, cylinder, head and kick lever",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XS_650_mg_4897.jpg",
+      "credit": "Rama, CC BY-SA 2.0 fr",
+      "parts": [
+        "cover-right",
+        "oil-filter",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-R",
+        "header-R",
+        "header-L",
+        "kick-lever",
+        "carb-body",
+        "carb-left",
+        "intake-R",
+        "intake-L",
+        "boot-R",
+        "boot-L",
+        "case-upper",
+        "case-lower",
+        "advance-housing",
+        "shift-shaft"
+      ],
+      "groups": [
+        "engine",
+        "engine-right",
+        "top-end",
+        "carb",
+        "clutch",
+        "oil",
+        "kick"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Yamaha_XS_650_mg_4898.jpg/500px-Yamaha_XS_650_mg_4898.jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Yamaha_XS_650_mg_4898.jpg",
+      "caption": "Yamaha XS650, rear right side showing the clutch cover, kick lever and exhaust",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XS_650_mg_4898.jpg",
+      "credit": "Rama, CC BY-SA 2.0 fr",
+      "parts": [
+        "cover-right",
+        "kick-lever",
+        "header-R",
+        "oil-filter",
+        "case-lower",
+        "case-upper"
+      ],
+      "groups": [
+        "engine",
+        "engine-right",
+        "clutch",
+        "kick",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Yamaha_XS_650_mg_4899.jpg/500px-Yamaha_XS_650_mg_4899.jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Yamaha_XS_650_mg_4899.jpg",
+      "caption": "Yamaha XS650, right side profile with the engine, carbs and exhaust visible",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XS_650_mg_4899.jpg",
+      "credit": "Rama, CC BY-SA 2.0 fr",
+      "parts": [
+        "cover-right",
+        "oil-filter",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-R",
+        "header-R",
+        "header-L",
+        "kick-lever",
+        "carb-body",
+        "carb-left",
+        "intake-R",
+        "intake-L",
+        "boot-R",
+        "boot-L",
+        "case-upper",
+        "case-lower",
+        "advance-housing"
+      ],
+      "groups": [
+        "engine",
+        "engine-right",
+        "top-end",
+        "carb",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Yamaha_OHC_650_mg_4840.jpg/500px-Yamaha_OHC_650_mg_4840.jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/5/53/Yamaha_OHC_650_mg_4840.jpg",
+      "caption": "Yamaha XS650 OHC 650, right side of the engine, clutch cover, cylinder and carbs",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Yamaha_OHC_650_mg_4840.jpg",
+      "credit": "Rama, CC BY-SA 2.0 fr",
+      "parts": [
+        "cover-right",
+        "oil-filter",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-R",
+        "header-R",
+        "header-L",
+        "kick-lever",
+        "carb-body",
+        "carb-left",
+        "intake-R",
+        "intake-L",
+        "boot-R",
+        "boot-L",
+        "case-upper",
+        "case-lower",
+        "advance-housing"
+      ],
+      "groups": [
+        "engine",
+        "engine-right",
+        "top-end",
+        "carb",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Yamaha_XS650_%281977%29.jpg/500px-Yamaha_XS650_%281977%29.jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/9/90/Yamaha_XS650_%281977%29.jpg",
+      "caption": "1977 Yamaha XS650, right side, clutch cover, cylinder, head and exhaust",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XS650_(1977).jpg",
+      "credit": "SG2012, CC BY 2.0",
+      "parts": [
+        "cover-right",
+        "oil-filter",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-R",
+        "header-R",
+        "header-L",
+        "kick-lever",
+        "carb-body",
+        "carb-left",
+        "intake-R",
+        "intake-L",
+        "boot-R",
+        "boot-L",
+        "case-upper",
+        "case-lower",
+        "advance-housing"
+      ],
+      "groups": [
+        "engine",
+        "engine-right",
+        "top-end",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Yamaha_XS650.jpg/500px-Yamaha_XS650.jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Yamaha_XS650.jpg",
+      "caption": "Yamaha XS650 on museum display, engine, generator cover and exhaust headers",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XS650.jpg",
+      "credit": "Rikita, CC BY-SA 3.0",
+      "parts": [
+        "cover-left",
+        "cover-gen",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-L",
+        "header-L",
+        "header-R",
+        "carb-left",
+        "carb-body",
+        "intake-L",
+        "intake-R",
+        "boot-L",
+        "boot-R",
+        "case-upper",
+        "case-lower",
+        "shift-shaft",
+        "front-sprocket",
+        "kick-lever",
+        "header-R",
+        "starter-motor"
+      ],
+      "groups": [
+        "engine",
+        "engine-left",
+        "top-end",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/1978_Yamaha_XS650_Special.JPG/500px-1978_Yamaha_XS650_Special.JPG",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/1/1d/1978_Yamaha_XS650_Special.JPG",
+      "caption": "1978 Yamaha XS650 Special, right side of the engine and exhaust",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:1978_Yamaha_XS650_Special.JPG",
+      "credit": "Rainmaker47, CC BY-SA 4.0",
+      "parts": [
+        "cover-right",
+        "oil-filter",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-R",
+        "header-R",
+        "header-L",
+        "kick-lever",
+        "carb-body",
+        "carb-left",
+        "intake-R",
+        "intake-L",
+        "boot-R",
+        "boot-L",
+        "case-upper",
+        "case-lower",
+        "advance-housing"
+      ],
+      "groups": [
+        "engine",
+        "engine-right",
+        "top-end",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/YAMAHA_XS650_Special_1978_Yamaha_Communication_Plaza.jpg/500px-YAMAHA_XS650_Special_1978_Yamaha_Communication_Plaza.jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/5/5b/YAMAHA_XS650_Special_1978_Yamaha_Communication_Plaza.jpg",
+      "caption": "1978 Yamaha XS650 Special at Yamaha Communication Plaza, front view of the engine",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:YAMAHA_XS650_Special_1978_Yamaha_Communication_Plaza.jpg",
+      "credit": "PekePON, CC BY-SA 3.0",
+      "parts": [
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "cover-right",
+        "cover-left",
+        "header-R",
+        "header-L",
+        "case-upper",
+        "plug-R",
+        "plug-L"
+      ],
+      "groups": [
+        "engine",
+        "engine-front",
+        "top-end",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Yamaha_XS_650_Special_%281%29.jpg/500px-Yamaha_XS_650_Special_%281%29.jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/4/42/Yamaha_XS_650_Special_%281%29.jpg",
+      "caption": "Yamaha XS650 Special, left/front view of the engine, generator cover and exhaust",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XS_650_Special_(1).jpg",
+      "credit": "Cjp24, CC BY-SA 4.0",
+      "parts": [
+        "cover-left",
+        "cover-gen",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-L",
+        "header-L",
+        "header-R",
+        "carb-left",
+        "carb-body",
+        "intake-L",
+        "intake-R",
+        "boot-L",
+        "boot-R",
+        "case-upper",
+        "case-lower",
+        "shift-shaft",
+        "front-sprocket",
+        "kick-lever"
+      ],
+      "groups": [
+        "engine",
+        "engine-left",
+        "top-end",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Flickr_-_ronsaunders47_-_YAMAHA_CAFE%27_RACER..jpg/500px-Flickr_-_ronsaunders47_-_YAMAHA_CAFE%27_RACER..jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Flickr_-_ronsaunders47_-_YAMAHA_CAFE%27_RACER..jpg",
+      "caption": "Yamaha XS650 cafe racer, right side of the engine, clutch cover, cylinder and carburetors",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_YAMAHA_CAFE'_RACER..jpg",
+      "credit": "Ronald Saunders from Warrington, UK, CC BY-SA 2.0",
+      "parts": [
+        "cover-right",
+        "oil-filter",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-R",
+        "header-R",
+        "header-L",
+        "kick-lever",
+        "carb-body",
+        "carb-left",
+        "intake-R",
+        "intake-L",
+        "boot-R",
+        "boot-L",
+        "case-upper",
+        "case-lower",
+        "advance-housing"
+      ],
+      "groups": [
+        "engine",
+        "engine-right",
+        "top-end",
+        "carb"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Yamaha_XS650_mod_277.jpg/500px-Yamaha_XS650_mod_277.jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Yamaha_XS650_mod_277.jpg",
+      "caption": "Yamaha XS650, right side, clutch cover, cylinder head and exhaust",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XS650_mod_277.jpg",
+      "credit": "Mike Schinkel, CC BY 2.0",
+      "parts": [
+        "cover-right",
+        "oil-filter",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "header-R",
+        "header-L",
+        "case-upper",
+        "kick-lever"
+      ],
+      "groups": [
+        "engine",
+        "engine-right",
+        "top-end",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/1970_Yamaha_XS-1.JPG/500px-1970_Yamaha_XS-1.JPG",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/d/db/1970_Yamaha_XS-1.JPG",
+      "caption": "1970 Yamaha XS-1 (early XS650), left side of the engine and exhaust",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:1970_Yamaha_XS-1.JPG",
+      "credit": "Rainmaker47, CC BY-SA 4.0",
+      "parts": [
+        "cover-left",
+        "cover-gen",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-L",
+        "header-L",
+        "header-R",
+        "carb-left",
+        "carb-body",
+        "intake-L",
+        "intake-R",
+        "boot-L",
+        "boot-R",
+        "case-upper",
+        "case-lower",
+        "shift-shaft",
+        "front-sprocket",
+        "kick-lever"
+      ],
+      "groups": [
+        "engine",
+        "engine-left",
+        "top-end",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Yamaha_motorcycles_Solitude_Revival_2022_1X7A0110.jpg/500px-Yamaha_motorcycles_Solitude_Revival_2022_1X7A0110.jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/7/70/Yamaha_motorcycles_Solitude_Revival_2022_1X7A0110.jpg",
+      "caption": "Yamaha XS650 being ridden, engine and exhaust visible",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Yamaha_motorcycles_Solitude_Revival_2022_1X7A0110.jpg",
+      "credit": "Alexander Migl, CC BY-SA 4.0",
+      "parts": [
+        "advance-housing",
+        "base-gasket",
+        "boot-L",
+        "boot-R",
+        "cam-cover",
+        "carb-body",
+        "carb-left",
+        "case-lower",
+        "case-upper",
+        "cover-gen",
+        "cover-left",
+        "cover-right",
+        "cyl-block",
+        "front-sprocket",
+        "head",
+        "head-gasket",
+        "header-L",
+        "header-R",
+        "intake-L",
+        "intake-R",
+        "kick-lever",
+        "oil-filter",
+        "plug-L",
+        "plug-R",
+        "shift-shaft"
+      ],
+      "groups": [
+        "engine",
+        "top-end",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Yamaha_XS_650_1969.jpg/500px-Yamaha_XS_650_1969.jpg",
+      "full": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Yamaha_XS_650_1969.jpg",
+      "caption": "Early Yamaha XS650, engine and exhaust visible",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XS_650_1969.jpg",
+      "credit": "Yamaha_XS_1969.jpg: toddneville derivative work: Ligabo (talk), CC BY 2.0",
+      "parts": [
+        "advance-housing",
+        "base-gasket",
+        "boot-L",
+        "boot-R",
+        "cam-cover",
+        "carb-body",
+        "carb-left",
+        "case-lower",
+        "case-upper",
+        "cover-gen",
+        "cover-left",
+        "cover-right",
+        "cyl-block",
+        "front-sprocket",
+        "head",
+        "head-gasket",
+        "header-L",
+        "header-R",
+        "intake-L",
+        "intake-R",
+        "kick-lever",
+        "oil-filter",
+        "plug-L",
+        "plug-R",
+        "shift-shaft"
+      ],
+      "groups": [
+        "engine",
+        "top-end",
+        "headers"
+      ]
+    },
+    {
+      "thumb": "https://live.staticflickr.com/7395/26952617535_5fde8d0897_b.jpg",
+      "full": "https://live.staticflickr.com/7395/26952617535_5fde8d0897_b.jpg",
+      "caption": "Yamaha XS650 Mikuni carburetors, cylinder head and spark-plug leads during carb cleaning",
+      "source": "Flickr / Openverse",
+      "page": "https://www.flickr.com/search/?text=Yamaha%20XS650%20carburetors",
+      "credit": "CC BY-SA via Openverse / Flickr",
+      "parts": [
+        "carb-body",
+        "carb-left",
+        "carb-bowl",
+        "carb-cap",
+        "carb-sync",
+        "fuel-tee",
+        "intake-R",
+        "intake-L",
+        "boot-R",
+        "boot-L",
+        "carb-choke",
+        "carb-pilot-screw",
+        "head",
+        "cam-cover",
+        "cyl-block",
+        "plug-R",
+        "plug-L",
+        "advance-housing",
+        "intake-R",
+        "intake-L"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal",
+        "top-end",
+        "engine"
+      ]
+    },
+    {
+      "thumb": "https://live.staticflickr.com/1494/25357510996_51ca16b27b_b.jpg",
+      "full": "https://live.staticflickr.com/1494/25357510996_51ca16b27b_b.jpg",
+      "caption": "Yamaha XS650 in the workshop, engine, carburetors and clutch cover visible",
+      "source": "Flickr / Openverse",
+      "page": "https://www.flickr.com/search/?text=Yamaha%20XS650%20engine",
+      "credit": "CC BY-SA via Openverse / Flickr",
+      "parts": [
+        "cover-right",
+        "oil-filter",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-R",
+        "header-R",
+        "header-L",
+        "kick-lever",
+        "carb-body",
+        "carb-left",
+        "intake-R",
+        "intake-L",
+        "boot-R",
+        "boot-L",
+        "case-upper",
+        "case-lower",
+        "advance-housing",
+        "cover-left",
+        "cover-gen",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "plug-L",
+        "header-L",
+        "header-R",
+        "carb-left",
+        "carb-body",
+        "intake-L",
+        "intake-R",
+        "boot-L",
+        "boot-R",
+        "case-upper",
+        "case-lower",
+        "shift-shaft",
+        "front-sprocket",
+        "kick-lever"
+      ],
+      "groups": [
+        "engine",
+        "engine-right",
+        "carb",
+        "top-end"
+      ]
+    },
+    {
+      "thumb": "https://live.staticflickr.com/8171/8043692826_7f49c8b46c_b.jpg",
+      "full": "https://live.staticflickr.com/8171/8043692826_7f49c8b46c_b.jpg",
+      "caption": "Yamaha XS650 right side: clutch cover, carburetors, air-cleaner area and kick lever",
+      "source": "Flickr / Openverse",
+      "page": "https://www.flickr.com/photos/36766110@N08/8043692826",
+      "credit": "REDMAXSPEEDSHOP.COM, CC BY-SA 2.0",
+      "parts": [
+        "cover-right",
+        "oil-filter",
+        "carb-body",
+        "carb-left",
+        "carb-bowl",
+        "airbox",
+        "boot-R",
+        "boot-L",
+        "kick-lever",
+        "shift-shaft",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "intake-R",
+        "case-upper",
+        "fuel-tee",
+        "carb-sync"
+      ],
+      "groups": [
+        "engine",
+        "engine-right",
+        "carb",
+        "airbox",
+        "clutch",
+        "kick"
+      ]
+    },
+    {
+      "thumb": "https://live.staticflickr.com/8086/8563041946_932838c01e_b.jpg",
+      "full": "https://live.staticflickr.com/8086/8563041946_932838c01e_b.jpg",
+      "caption": "Yamaha XS650 cafe racer, right side of the engine, clutch cover, cylinder head and exhaust",
+      "source": "Flickr / Openverse",
+      "page": "https://www.flickr.com/photos/36766110@N08/8563041946",
+      "credit": "REDMAXSPEEDSHOP.COM, CC BY-SA 2.0",
+      "parts": [
+        "cover-right",
+        "oil-filter",
+        "cyl-block",
+        "head",
+        "cam-cover",
+        "header-R",
+        "kick-lever",
+        "case-upper",
+        "case-lower",
+        "advance-housing"
+      ],
+      "groups": [
+        "engine",
+        "engine-right",
+        "top-end",
+        "headers",
+        "clutch"
+      ]
+    },
+    {
+      "thumb": "https://live.staticflickr.com/8035/8043698604_7d483238ba_b.jpg",
+      "full": "https://live.staticflickr.com/8035/8043698604_7d483238ba_b.jpg",
+      "caption": "Yamaha XS650 battery / airbox area beside the engine",
+      "source": "Flickr / Openverse",
+      "page": "https://www.flickr.com/photos/36766110@N08/8043698604",
+      "credit": "REDMAXSPEEDSHOP.COM, CC BY-SA 2.0",
+      "parts": [
+        "airbox",
+        "boot-R",
+        "boot-L",
+        "carb-body",
+        "carb-left",
+        "cover-right",
+        "cyl-block",
+        "head"
+      ],
+      "groups": [
+        "airbox",
+        "carb",
+        "engine"
+      ]
+    },
+    {
+      "thumb": "https://live.staticflickr.com/8310/8043686421_bdb9764391_b.jpg",
+      "full": "https://live.staticflickr.com/8310/8043686421_bdb9764391_b.jpg",
+      "caption": "Yamaha XS650 airbox and engine side",
+      "source": "Flickr / Openverse",
+      "page": "https://www.flickr.com/photos/36766110@N08/8043686421",
+      "credit": "REDMAXSPEEDSHOP.COM, CC BY-SA 2.0",
+      "parts": [
+        "airbox",
+        "boot-R",
+        "boot-L",
+        "carb-body",
+        "carb-left",
+        "cover-right",
+        "cyl-block",
+        "head"
+      ],
+      "groups": [
+        "airbox",
+        "carb",
+        "engine"
+      ]
+    },
+    {
+      "thumb": "https://live.staticflickr.com/8040/8043687977_6996dd3ceb_b.jpg",
+      "full": "https://live.staticflickr.com/8040/8043687977_6996dd3ceb_b.jpg",
+      "caption": "Yamaha XS650 air-cleaner and engine",
+      "source": "Flickr / Openverse",
+      "page": "https://www.flickr.com/photos/36766110@N08/8043687977",
+      "credit": "REDMAXSPEEDSHOP.COM, CC BY-SA 2.0",
+      "parts": [
+        "airbox",
+        "boot-R",
+        "boot-L",
+        "carb-body",
+        "carb-left",
+        "cover-right",
+        "cyl-block",
+        "head"
+      ],
+      "groups": [
+        "airbox",
+        "carb",
+        "engine"
+      ]
+    },
+    {
+      "thumb": "https://live.staticflickr.com/8460/8043685083_b5d3182b72_b.jpg",
+      "full": "https://live.staticflickr.com/8460/8043685083_b5d3182b72_b.jpg",
+      "caption": "Yamaha XS650 airbox, carbs and engine covers",
+      "source": "Flickr / Openverse",
+      "page": "https://www.flickr.com/photos/36766110@N08/8043685083",
+      "credit": "REDMAXSPEEDSHOP.COM, CC BY-SA 2.0",
+      "parts": [
+        "airbox",
+        "boot-R",
+        "boot-L",
+        "carb-body",
+        "carb-left",
+        "cover-right",
+        "cyl-block",
+        "head"
+      ],
+      "groups": [
+        "airbox",
+        "carb",
+        "engine"
+      ]
+    }
+  ],
+  "parts": {
+    "case-upper": {
+      "queries": [
+        "Yamaha XS650 crankcase",
+        "Yamaha XS650 engine cases"
+      ],
+      "groups": [
+        "engine",
+        "cases"
+      ]
+    },
+    "case-lower": {
+      "queries": [
+        "Yamaha XS650 crankcase",
+        "Yamaha XS650 engine cases"
+      ],
+      "groups": [
+        "engine",
+        "cases"
+      ]
+    },
+    "cover-left": {
+      "queries": [
+        "Yamaha XS650 left engine cover",
+        "Yamaha XS650 generator side cover"
+      ],
+      "groups": [
+        "engine-left",
+        "left-cover"
+      ]
+    },
+    "cover-gen": {
+      "queries": [
+        "Yamaha XS650 generator cover",
+        "Yamaha XS650 left round cover"
+      ],
+      "groups": [
+        "engine-left",
+        "generator"
+      ]
+    },
+    "cover-right": {
+      "queries": [
+        "Yamaha XS650 clutch cover",
+        "Yamaha XS650 right engine cover"
+      ],
+      "groups": [
+        "engine-right",
+        "clutch"
+      ]
+    },
+    "cct": {
+      "queries": [
+        "Yamaha XS650 cam chain tensioner",
+        "Yamaha XS650 cam chain"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "crank": {
+      "queries": [
+        "Yamaha XS650 crankshaft",
+        "Yamaha XS650 bottom end"
+      ],
+      "groups": [
+        "engine",
+        "bottom-end",
+        "cases"
+      ]
+    },
+    "cam-drive-sprocket": {
+      "queries": [
+        "Yamaha XS650 cam chain sprocket",
+        "Yamaha XS650 crank sprocket"
+      ],
+      "groups": [
+        "bottom-end",
+        "valvetrain"
+      ]
+    },
+    "prim-drive": {
+      "queries": [
+        "Yamaha XS650 primary drive gear",
+        "Yamaha XS650 clutch"
+      ],
+      "groups": [
+        "clutch",
+        "engine-right"
+      ]
+    },
+    "oil-pump-drive": {
+      "queries": [
+        "Yamaha XS650 oil pump gear",
+        "Yamaha XS650 oil pump"
+      ],
+      "groups": [
+        "oil",
+        "engine-right"
+      ]
+    },
+    "rod-R": {
+      "queries": [
+        "Yamaha XS650 connecting rod",
+        "Yamaha XS650 piston rod"
+      ],
+      "groups": [
+        "top-end",
+        "bottom-end"
+      ]
+    },
+    "rod-L": {
+      "queries": [
+        "Yamaha XS650 connecting rod",
+        "Yamaha XS650 piston rod"
+      ],
+      "groups": [
+        "top-end",
+        "bottom-end"
+      ]
+    },
+    "piston-R": {
+      "queries": [
+        "Yamaha XS650 piston",
+        "Yamaha XS650 pistons"
+      ],
+      "groups": [
+        "top-end"
+      ]
+    },
+    "piston-L": {
+      "queries": [
+        "Yamaha XS650 piston",
+        "Yamaha XS650 pistons"
+      ],
+      "groups": [
+        "top-end"
+      ]
+    },
+    "ring-top-R": {
+      "queries": [
+        "Yamaha XS650 piston rings",
+        "Yamaha XS650 piston ring set"
+      ],
+      "groups": [
+        "top-end"
+      ]
+    },
+    "ring-top-L": {
+      "queries": [
+        "Yamaha XS650 piston rings",
+        "Yamaha XS650 piston ring set"
+      ],
+      "groups": [
+        "top-end"
+      ]
+    },
+    "ring-second-R": {
+      "queries": [
+        "Yamaha XS650 piston rings",
+        "Yamaha XS650 piston ring set"
+      ],
+      "groups": [
+        "top-end"
+      ]
+    },
+    "ring-second-L": {
+      "queries": [
+        "Yamaha XS650 piston rings",
+        "Yamaha XS650 piston ring set"
+      ],
+      "groups": [
+        "top-end"
+      ]
+    },
+    "ring-oil-R": {
+      "queries": [
+        "Yamaha XS650 piston rings",
+        "Yamaha XS650 piston ring set"
+      ],
+      "groups": [
+        "top-end"
+      ]
+    },
+    "ring-oil-L": {
+      "queries": [
+        "Yamaha XS650 piston rings",
+        "Yamaha XS650 piston ring set"
+      ],
+      "groups": [
+        "top-end"
+      ]
+    },
+    "pin-R": {
+      "queries": [
+        "Yamaha XS650 piston pin",
+        "Yamaha XS650 wrist pin"
+      ],
+      "groups": [
+        "top-end"
+      ]
+    },
+    "pin-L": {
+      "queries": [
+        "Yamaha XS650 piston pin",
+        "Yamaha XS650 wrist pin"
+      ],
+      "groups": [
+        "top-end"
+      ]
+    },
+    "cyl-block": {
+      "queries": [
+        "Yamaha XS650 cylinder",
+        "Yamaha XS650 barrel fins"
+      ],
+      "groups": [
+        "top-end",
+        "engine"
+      ]
+    },
+    "base-gasket": {
+      "queries": [
+        "Yamaha XS650 cylinder base gasket",
+        "Yamaha XS650 base gasket"
+      ],
+      "groups": [
+        "top-end"
+      ]
+    },
+    "head-gasket": {
+      "queries": [
+        "Yamaha XS650 head gasket",
+        "Yamaha XS650 cylinder head gasket"
+      ],
+      "groups": [
+        "top-end"
+      ]
+    },
+    "head": {
+      "queries": [
+        "Yamaha XS650 cylinder head",
+        "Yamaha XS650 head"
+      ],
+      "groups": [
+        "top-end",
+        "engine"
+      ]
+    },
+    "cam-cover": {
+      "queries": [
+        "Yamaha XS650 rocker cover",
+        "Yamaha XS650 cylinder head cover tappet"
+      ],
+      "groups": [
+        "top-end",
+        "engine"
+      ]
+    },
+    "breaker-housing": {
+      "queries": [
+        "Yamaha XS650 points",
+        "Yamaha XS650 contact breaker"
+      ],
+      "groups": [
+        "ignition-points",
+        "ignition"
+      ]
+    },
+    "advance-housing": {
+      "queries": [
+        "Yamaha XS650 advance mechanism",
+        "Yamaha XS650 ignition advance"
+      ],
+      "groups": [
+        "ignition-advance",
+        "ignition"
+      ]
+    },
+    "cam": {
+      "queries": [
+        "Yamaha XS650 camshaft",
+        "Yamaha XS650 SOHC cam"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "cam-chain": {
+      "queries": [
+        "Yamaha XS650 cam chain",
+        "Yamaha XS650 timing chain"
+      ],
+      "groups": [
+        "valvetrain",
+        "top-end"
+      ]
+    },
+    "chain-guides": {
+      "queries": [
+        "Yamaha XS650 cam chain guide",
+        "Yamaha XS650 chain tensioner guide"
+      ],
+      "groups": [
+        "valvetrain",
+        "top-end"
+      ]
+    },
+    "rocker-shaft-in": {
+      "queries": [
+        "Yamaha XS650 rocker arm",
+        "Yamaha XS650 rocker"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "rocker-shaft-ex": {
+      "queries": [
+        "Yamaha XS650 rocker arm",
+        "Yamaha XS650 rocker"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "rocker-in-R": {
+      "queries": [
+        "Yamaha XS650 rocker arm",
+        "Yamaha XS650 rocker"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "rocker-in-L": {
+      "queries": [
+        "Yamaha XS650 rocker arm",
+        "Yamaha XS650 rocker"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "rocker-ex-R": {
+      "queries": [
+        "Yamaha XS650 rocker arm",
+        "Yamaha XS650 rocker"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "rocker-ex-L": {
+      "queries": [
+        "Yamaha XS650 rocker arm",
+        "Yamaha XS650 rocker"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "valve-in-R": {
+      "queries": [
+        "Yamaha XS650 valve",
+        "Yamaha XS650 intake exhaust valve"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "valve-in-L": {
+      "queries": [
+        "Yamaha XS650 valve",
+        "Yamaha XS650 intake exhaust valve"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "valve-ex-R": {
+      "queries": [
+        "Yamaha XS650 valve",
+        "Yamaha XS650 intake exhaust valve"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "valve-ex-L": {
+      "queries": [
+        "Yamaha XS650 valve",
+        "Yamaha XS650 intake exhaust valve"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "spring-in-R": {
+      "queries": [
+        "Yamaha XS650 valve spring",
+        "Yamaha XS650 valve springs"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "spring-in-L": {
+      "queries": [
+        "Yamaha XS650 valve spring",
+        "Yamaha XS650 valve springs"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "spring-ex-R": {
+      "queries": [
+        "Yamaha XS650 valve spring",
+        "Yamaha XS650 valve springs"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "spring-ex-L": {
+      "queries": [
+        "Yamaha XS650 valve spring",
+        "Yamaha XS650 valve springs"
+      ],
+      "groups": [
+        "top-end",
+        "valvetrain"
+      ]
+    },
+    "plug-R": {
+      "queries": [
+        "Yamaha XS650 spark plug",
+        "Yamaha XS650 plug cap"
+      ],
+      "groups": [
+        "top-end",
+        "engine"
+      ]
+    },
+    "plug-L": {
+      "queries": [
+        "Yamaha XS650 spark plug",
+        "Yamaha XS650 plug cap"
+      ],
+      "groups": [
+        "top-end",
+        "engine"
+      ]
+    },
+    "clutch-housing": {
+      "queries": [
+        "Yamaha XS650 clutch basket",
+        "Yamaha XS650 primary driven gear"
+      ],
+      "groups": [
+        "clutch",
+        "engine-right"
+      ]
+    },
+    "clutch-plates": {
+      "queries": [
+        "Yamaha XS650 clutch plates",
+        "Yamaha XS650 clutch friction"
+      ],
+      "groups": [
+        "clutch"
+      ]
+    },
+    "clutch-boss": {
+      "queries": [
+        "Yamaha XS650 clutch boss",
+        "Yamaha XS650 pressure plate"
+      ],
+      "groups": [
+        "clutch"
+      ]
+    },
+    "main-axle": {
+      "queries": [
+        "Yamaha XS650 transmission",
+        "Yamaha XS650 gearbox shafts"
+      ],
+      "groups": [
+        "cases",
+        "gearbox"
+      ]
+    },
+    "drive-axle": {
+      "queries": [
+        "Yamaha XS650 transmission",
+        "Yamaha XS650 gearbox shafts"
+      ],
+      "groups": [
+        "cases",
+        "gearbox"
+      ]
+    },
+    "front-sprocket": {
+      "queries": [
+        "Yamaha XS650 front sprocket",
+        "Yamaha XS650 countershaft sprocket"
+      ],
+      "groups": [
+        "engine-left",
+        "drive"
+      ]
+    },
+    "shift-drum": {
+      "queries": [
+        "Yamaha XS650 shift drum",
+        "Yamaha XS650 shift forks"
+      ],
+      "groups": [
+        "gearbox",
+        "cases"
+      ]
+    },
+    "shift-shaft": {
+      "queries": [
+        "Yamaha XS650 shift lever",
+        "Yamaha XS650 shift pedal"
+      ],
+      "groups": [
+        "engine-left",
+        "engine-right",
+        "gearbox"
+      ]
+    },
+    "oil-pump": {
+      "queries": [
+        "Yamaha XS650 oil pump",
+        "Yamaha XS650 trochoid oil pump"
+      ],
+      "groups": [
+        "oil",
+        "engine-right",
+        "clutch"
+      ]
+    },
+    "oil-strainer": {
+      "queries": [
+        "Yamaha XS650 oil strainer",
+        "Yamaha XS650 sump pickup"
+      ],
+      "groups": [
+        "oil",
+        "cases"
+      ]
+    },
+    "oil-filter": {
+      "queries": [
+        "Yamaha XS650 oil filter",
+        "Yamaha XS650 oil filter cover"
+      ],
+      "groups": [
+        "oil",
+        "engine-right"
+      ]
+    },
+    "gen-rotor": {
+      "queries": [
+        "Yamaha XS650 alternator rotor",
+        "Yamaha XS650 generator rotor"
+      ],
+      "groups": [
+        "generator",
+        "engine-left"
+      ]
+    },
+    "gen-stator": {
+      "queries": [
+        "Yamaha XS650 stator",
+        "Yamaha XS650 alternator stator"
+      ],
+      "groups": [
+        "generator",
+        "engine-left"
+      ]
+    },
+    "starter-motor": {
+      "queries": [
+        "Yamaha XS650 starter motor",
+        "Yamaha XS650 starter"
+      ],
+      "groups": [
+        "engine",
+        "cases"
+      ]
+    },
+    "starter-idle": {
+      "queries": [
+        "Yamaha XS650 starter gears",
+        "Yamaha XS650 starter clutch"
+      ],
+      "groups": [
+        "engine",
+        "cases"
+      ]
+    },
+    "kick-axle": {
+      "queries": [
+        "Yamaha XS650 kickstart",
+        "Yamaha XS650 kick axle"
+      ],
+      "groups": [
+        "kick",
+        "engine-right"
+      ]
+    },
+    "kick-lever": {
+      "queries": [
+        "Yamaha XS650 kick lever",
+        "Yamaha XS650 kick starter"
+      ],
+      "groups": [
+        "kick",
+        "engine-right"
+      ]
+    },
+    "header-R": {
+      "queries": [
+        "Yamaha XS650 exhaust header",
+        "Yamaha XS650 exhaust pipe"
+      ],
+      "groups": [
+        "headers",
+        "engine"
+      ]
+    },
+    "header-L": {
+      "queries": [
+        "Yamaha XS650 exhaust header",
+        "Yamaha XS650 exhaust pipe"
+      ],
+      "groups": [
+        "headers",
+        "engine"
+      ]
+    },
+    "carb-body": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni BS38"
+      ],
+      "groups": [
+        "carb",
+        "engine"
+      ]
+    },
+    "carb-left": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni BS38"
+      ],
+      "groups": [
+        "carb",
+        "engine"
+      ]
+    },
+    "carb-bowl": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-floats": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-needle-valve": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-main-jet": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-needle-jet": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-pilot-jet": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-jet-needle": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-slide": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-diaphragm": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-spring": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-cap": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-butterfly": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-pilot-screw": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-choke": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-airjets": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-passages": {
+      "queries": [
+        "Yamaha XS650 carburetor",
+        "Yamaha XS650 Mikuni carb",
+        "Mikuni BS38 XS650"
+      ],
+      "groups": [
+        "carb",
+        "carb-internal"
+      ]
+    },
+    "carb-sync": {
+      "queries": [
+        "Yamaha XS650 carb linkage",
+        "Yamaha XS650 throttle linkage carbs"
+      ],
+      "groups": [
+        "carb"
+      ]
+    },
+    "fuel-tee": {
+      "queries": [
+        "Yamaha XS650 fuel line carbs",
+        "Yamaha XS650 carb fuel inlet"
+      ],
+      "groups": [
+        "carb"
+      ]
+    },
+    "intake-R": {
+      "queries": [
+        "Yamaha XS650 intake manifold",
+        "Yamaha XS650 carb insulator"
+      ],
+      "groups": [
+        "carb",
+        "top-end"
+      ]
+    },
+    "intake-L": {
+      "queries": [
+        "Yamaha XS650 intake manifold",
+        "Yamaha XS650 carb insulator"
+      ],
+      "groups": [
+        "carb",
+        "top-end"
+      ]
+    },
+    "boot-R": {
+      "queries": [
+        "Yamaha XS650 air cleaner boot",
+        "Yamaha XS650 carb rubber boot"
+      ],
+      "groups": [
+        "carb",
+        "airbox"
+      ]
+    },
+    "boot-L": {
+      "queries": [
+        "Yamaha XS650 air cleaner boot",
+        "Yamaha XS650 carb rubber boot"
+      ],
+      "groups": [
+        "carb",
+        "airbox"
+      ]
+    },
+    "airbox": {
+      "queries": [
+        "Yamaha XS650 airbox",
+        "Yamaha XS650 air cleaner"
+      ],
+      "groups": [
+        "airbox",
+        "carb"
+      ]
+    }
+  }
+}
