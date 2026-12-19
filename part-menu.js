@@ -107,6 +107,7 @@ async function openverseSearch(query) {
   const u = new URL('https://api.openverse.org/v1/images/');
   u.search = new URLSearchParams({ q: query, page_size: '20' });
   const data = await fetchJson(u.toString());
+  if (!data || !Array.isArray(data.results)) return [];
   return (data.results || []).map(r => {
     const hay = [r.title, r.creator, ...(r.tags || []).map(t => t.name)].join(' ');
     if (!looksLikeXs650(hay)) return null;
@@ -123,6 +124,7 @@ async function openverseSearch(query) {
   }).filter(Boolean);
 }
 
+let openverseBlocked = false;
 async function livePhotosForPart(id, partName, oem) {
   const key = id;
   if (photoCache.has(key)) return photoCache.get(key);
@@ -131,17 +133,26 @@ async function livePhotosForPart(id, partName, oem) {
     commonsCategory().catch(() => []),
     commonsSearch(queries[0] || 'Yamaha XS650').catch(() => []),
     commonsSearch(queries[1] || 'Yamaha XS 650 engine').catch(() => []),
-    openverseSearch(queries[0] || 'Yamaha XS650').catch(() => []),
-    openverseSearch(`Yamaha XS650 ${partName || ''}`.trim()).catch(() => []),
   ];
   const chunks = await Promise.all(jobs);
   const seen = new Set();
   const out = [];
-  for (const p of chunks.flat()) {
-    const k = uniqKey(p);
-    if (!k || seen.has(k)) continue;
-    seen.add(k);
-    out.push(p);
+  const take = list => {
+    for (const p of list) {
+      const k = uniqKey(p);
+      if (!k || seen.has(k)) continue;
+      seen.add(k);
+      out.push(p);
+    }
+  };
+  take(chunks.flat());
+  if (!openverseBlocked && out.length < 12) {
+    try {
+      take(await openverseSearch(queries[0] || 'Yamaha XS650'));
+      take(await openverseSearch(`Yamaha XS650 ${partName || ''}`.trim()));
+    } catch (e) {
+      openverseBlocked = true;
+    }
   }
   photoCache.set(key, out);
   return out;
