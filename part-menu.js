@@ -373,10 +373,13 @@ export function installPartMenu(api) {
     else closeLightbox();
   });
 
-  api.canvas.addEventListener('contextmenu', e => { e.preventDefault(); });
-  api.canvas.addEventListener('mousedown', e => { if (e.button === 2) e.preventDefault(); });
+  const menuButton = () => (typeof api.menuButton === 'function' ? api.menuButton() : 2);
+  const isMenuEvent = e => (typeof api.isMenuEvent === 'function' ? api.isMenuEvent(e) : e.button === 2);
+  const isBound = button => (typeof api.isBound === 'function' ? api.isBound(button) : true);
+  api.canvas.addEventListener('contextmenu', e => { if (isBound(2) || menuButton() === 2) e.preventDefault(); });
+  api.canvas.addEventListener('mousedown', e => { if (isMenuEvent(e) || (e.button === 2 && isBound(2))) e.preventDefault(); });
   api.canvas.addEventListener('pointerdown', e => {
-    if (e.button !== 2) return;
+    if (!isMenuEvent(e)) return;
     e.preventDefault();
     const hit = api.pick(e);
     if (hit) openMenu(hit, e.clientX, e.clientY);
@@ -386,8 +389,8 @@ export function installPartMenu(api) {
   document.addEventListener('pointerdown', e => {
     if (menu.hidden) return;
     if (menu.contains(e.target)) return;
-    if (e.button === 2 && (e.target === api.canvas || api.canvas.contains(e.target))) return;
-    if (performance.now() < ignoreCloseUntil && e.button === 2) return;
+    if (isMenuEvent(e) && (e.target === api.canvas || api.canvas.contains(e.target))) return;
+    if (performance.now() < ignoreCloseUntil && isMenuEvent(e)) return;
     closeMenu();
   }, true);
 

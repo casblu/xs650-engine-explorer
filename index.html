@@ -163,6 +163,16 @@
     <button type="button" id="photoLightClose" class="icon photoLightClose" aria-label="Close">✕</button>
   </div>
 
+  <div id="mouseLegend" aria-label="Mouse controls">
+    <div class="mouseLegendHead">
+      <span>Mouse</span>
+      <button type="button" id="mouseReset" hidden>Reset</button>
+    </div>
+    <label class="mouseLegendRow"><span>Left</span><select data-btn="left" aria-label="Left mouse button"><option value="orbit">Rotate / Orbit</option><option value="pan" selected>Pan &amp; tap-select</option><option value="menu">Part Menu</option><option value="select">Select Part</option><option value="off">Off</option></select></label>
+    <label class="mouseLegendRow"><span>Middle</span><select data-btn="middle" aria-label="Middle mouse button"><option value="orbit" selected>Rotate / Orbit</option><option value="pan">Pan &amp; tap-select</option><option value="menu">Part Menu</option><option value="select">Select Part</option><option value="off">Off</option></select></label>
+    <label class="mouseLegendRow"><span>Right</span><select data-btn="right" aria-label="Right mouse button"><option value="orbit">Rotate / Orbit</option><option value="pan">Pan &amp; tap-select</option><option value="menu" selected>Part Menu</option><option value="select">Select Part</option><option value="off">Off</option></select></label>
+    <div class="mouseLegendZoom">Scroll · Zoom</div>
+  </div>
   <div id="hint">Middle-drag to orbit · left-drag to pan · pinch or scroll to zoom · tap a part to select it · right-click or right-hold a part for the menu · Ask or hold V to question a part · Isolate to fade everything else · Make Transparent to see through a part</div>
   <div id="loading">Loading engine…</div>
 </div>

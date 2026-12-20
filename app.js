@@ -8,6 +8,7 @@ import { RenderPass } from './vendor/postprocessing/RenderPass.js';
 import { GTAOPass } from './vendor/postprocessing/GTAOPass.js';
 import { OutputPass } from './vendor/postprocessing/OutputPass.js';
 import { installPartMenu } from './part-menu.js';
+import { installMouseLegend } from './mouse-legend.js';
 
 // Yamaha XS650E (1978, USA; engine model 2F0) engine explorer.
 // Model units: millimetres. World axes: +X = right side of the bike, +Y = up, +Z = forward. root is scaled 1/25.4 (scene in inches).
@@ -834,9 +835,10 @@ const grid = new THREE.Mesh(new THREE.CircleGeometry(30, 72), new THREE.MeshStan
 grid.rotation.x = -Math.PI / 2; grid.position.y = -7.8;   // floor below the head pipes (about 198 mm under the crank) grid.receiveShadow = true; scene.add(grid);
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 500);
 const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 3; controls.maxDistance = 120;
-controls.mouseButtons.LEFT = THREE.MOUSE.PAN; controls.mouseButtons.MIDDLE = THREE.MOUSE.ROTATE; controls.mouseButtons.RIGHT = -1;
-// Middle-click starts browser autoscroll on Windows/Linux (and can paste on Linux). Block that on the canvas so middle-drag orbit stays clean.
-function blockMiddleAutoscroll(e) { if (e.button === 1) e.preventDefault(); }
+const mouseLegend = installMouseLegend({ canvas, controls, THREE, hintEl: document.getElementById('hint') });
+window.__gsMouse = mouseLegend;
+// Middle-click starts browser autoscroll on Windows/Linux (and can paste on Linux). Block that on the canvas whenever middle is bound.
+function blockMiddleAutoscroll(e) { if (e.button === 1 && mouseLegend.isBound(1)) e.preventDefault(); }
 canvas.addEventListener('mousedown', blockMiddleAutoscroll);
 canvas.addEventListener('auxclick', blockMiddleAutoscroll);
 canvas.addEventListener('pointerdown', blockMiddleAutoscroll);
@@ -1265,12 +1267,12 @@ const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 const TAP_PX = 10, TAP_MS = 650;
 let down = null;
 canvas.addEventListener('pointerdown', e => {
-  if (e.button !== 0) { down = null; return; }
-  down = { x: e.clientX, y: e.clientY, t: performance.now(), button: 0 };
+  if (!mouseLegend.isSelectEvent(e)) { down = null; return; }
+  down = { x: e.clientX, y: e.clientY, t: performance.now(), button: e.button };
 });
 canvas.addEventListener('pointercancel', () => { down = null; });
 canvas.addEventListener('pointerup', e => {
-  if (e.button !== 0 || !down || down.button !== 0) return;
+  if (!mouseLegend.isSelectEvent(e) || !down || down.button !== e.button) return;
   const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); const dt = performance.now() - down.t; down = null;
   if (moved > TAP_PX || dt > TAP_MS) return;
   const hit = pick(e);
@@ -1291,6 +1293,9 @@ const partMenu = installPartMenu({
   isDimmed: id => dimmed.has(id),
   isIsolated: id => isolated === id,
   toggleDim, isolate, exitIsolate,
+  isMenuEvent: e => mouseLegend.isMenuEvent(e),
+  isBound: button => mouseLegend.isBound(button),
+  menuButton: () => mouseLegend.menuButton(),
 });
 window.__gsPartMenu = partMenu;
 const hoverMats = new Map();
