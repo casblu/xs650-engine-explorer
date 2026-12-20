@@ -969,7 +969,7 @@ function home(instant) { const H = syncHome(); const p = H.target.clone().add(H.
 let SPEC = null; const specById = {}; const srcById = {};
 let selected = null, isolated = null, hovered = null;
 // ---- Dim & Isolate (see-through) ----
-const DIM_OPACITY = 0.15, ISO_OPACITY = 0.025, SEL_OPACITY = 0.5;
+const DIM_OPACITY = 0.15, ISO_OPACITY = 0.0025, SEL_OPACITY = 0.5;
 const dimmed = new Set();
 const dimMatCache = new WeakMap();
 const dimMatCacheIso = new WeakMap();
@@ -1021,7 +1021,7 @@ function refreshAllVisuals() { parts.forEach(p => refreshPartVisual(p.id)); if (
 function syncDimIsoUI() {
   const on = !!selected, isDim = !!(selected && dimmed.has(selected)), isIso = !!isolated;
   document.querySelectorAll('.dim-btn').forEach(b => { b.textContent = innerWidth <= 720 ? (isDim ? 'See-through ✓' : 'See-through') : (isDim ? 'Transparent ✓' : 'Make Transparent'); b.classList.toggle('hot', isDim); b.setAttribute('aria-pressed', isDim ? 'true' : 'false'); b.title = isDim ? 'This part is see-through (15%). Tap to make it solid again.' : 'See through this part (15% opacity).'; });
-  document.querySelectorAll('.iso-btn').forEach(b => { b.textContent = isIso ? 'Show all' : 'Isolate'; b.classList.toggle('hot', false); b.setAttribute('aria-pressed', isIso ? 'true' : 'false'); b.title = isIso ? 'Show every part again, but keep this one selected.' : 'Fade every other part (2.5% opacity) so this one stands out.'; });
+  document.querySelectorAll('.iso-btn').forEach(b => { b.textContent = isIso ? 'Show all' : 'Isolate'; b.classList.toggle('hot', false); b.setAttribute('aria-pressed', isIso ? 'true' : 'false'); b.title = isIso ? 'Show every part again, but keep this one selected.' : 'Fade every other part (0.25% opacity) so this one stands out.'; });
   const ib = $('#isoBanner'), db = $('#dimBanner');
   if (isIso) { ib.hidden = false; $('#isoBannerText').textContent = 'ISOLATED: ' + byId[isolated].name + '  (tap to exit)'; } else ib.hidden = true;
   const n = dimmed.size, undim = $('#undimAllBtn');
