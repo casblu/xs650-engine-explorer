@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pill{flex:1;min-width:0;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:12px;padding:9px 8px;font-weight:600;font-size:13px;white-space:nowrap}
 .pill:hover{background:rgba(255,255,255,.1)}.pill.strong{background:var(--acc);color:#111;border-color:transparent;flex:none;padding:8px 14px}
 .pill.active{border-color:var(--acc);color:var(--acc)}
-#isoBar{position:absolute;top:calc(64px + env(safe-area-inset-top));left:14px;display:flex;align-items:center;gap:10px;z-index:4}
+#isoBar{position:absolute;top:calc(64px + env(safe-area-inset-top));left:14px;display:flex;align-items:center;gap:10px;z-index:7}
 #isoName{background:var(--panel);border:1px solid var(--line);padding:6px 10px;border-radius:10px;font-weight:600;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 aside{position:absolute;z-index:6;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(16px);overflow:auto;overscroll-behavior:contain}
 #info{right:calc(14px + var(--nf-safe));top:calc(64px + env(safe-area-inset-top));width:360px;max-height:calc(100% - 200px);border-radius:16px;padding:14px 16px}
@@ -108,7 +108,7 @@ body.lab #list{left:auto;right:calc(14px + var(--nf-safe))}
 .dim-btn.hot{background:#eef1f4;color:#16181c;border-color:#c5c9cf;animation:dimBtnPulse 2.4s ease-in-out infinite}
 .iso-btn.hot{background:#3ee7ff;color:#062018;border-color:#b8f8ff;animation:isoPulse 1.1s ease-in-out infinite}
 #isoBar{flex-wrap:wrap}
-#banners{position:absolute;top:calc(62px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9;display:flex;flex-direction:column;align-items:center;gap:4px;width:max-content;max-width:min(420px,calc(100% - 24px));pointer-events:none}
+#banners{position:absolute;top:calc(62px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:12;display:flex;flex-direction:column;align-items:center;gap:4px;width:max-content;max-width:min(420px,calc(100% - 24px));pointer-events:none}
 #banners>*{pointer-events:auto}
 .banner{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;min-height:28px;border:0;border-radius:8px;padding:5px 8px;font-weight:800;font-size:11.5px;line-height:1.2;letter-spacing:.15px;cursor:pointer;text-align:center;white-space:nowrap}
 .banner[hidden]{display:none!important}
@@ -214,8 +214,12 @@ body.has-iso #banners{top:calc(108px + env(safe-area-inset-top))}
 
 /* XS650: desktop info panel header stacks the title above the action buttons so long part names are not squeezed into a narrow column */
 @media (min-width:721px){ #info .infoHead{flex-wrap:wrap} #info .infoHead>div:first-child{flex:1 1 100%} #info .infoActions{flex:1 1 100%;justify-content:flex-end} }
-/* XS650: keep the isolate/transparent banner behind the side panels so it never covers the info-panel title */
-@media (min-width:721px){ #banners{z-index:5} }
+/* Keep isolate/transparent banners above the Parts and info panels so the full banner stays visible and clickable. */
+@media (min-width:721px){
+  body:has(#list:not([hidden])) #isoBar{left:328px}
+  body:has(#info:not([hidden])) #isoBar{right:calc(388px + var(--nf-safe) + env(safe-area-inset-right,0px));max-width:calc(100% - 28px - var(--nf-safe) - env(safe-area-inset-right,0px))}
+  body:has(#list:not([hidden])):has(#info:not([hidden])) #isoBar{max-width:calc(100% - 342px - 388px - var(--nf-safe))}
+}
 
 /* engine sound bar (shown while the engine runs) */
 #soundBar{display:flex;align-items:center;gap:8px;margin:2px 0 8px;font-size:12px}
