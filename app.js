@@ -855,6 +855,16 @@ function ensureComposer() {
   gtao.updateGtaoMaterial({ radius: 1.1, distanceExponent: 1.4, thickness: 1.6, scale: 1.0, samples: 16, distanceFallOff: 1.0 });
   gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, rings: 2, samples: 16 });
   composer.addPass(gtao); composer.addPass(new OutputPass());
+  hideIsoFadeFromAo();
+}
+function hideIsoFadeFromAo() {
+  if (!gtao || gtao._isoFadePatched) return;
+  const orig = gtao.overrideVisibility.bind(gtao);
+  gtao.overrideVisibility = function () {
+    orig();
+    scene.traverse(object => { if (object.isMesh && object.userData.isoFade) object.visible = false; });
+  };
+  gtao._isoFadePatched = true;
 }
 function applyQuality() {
   const hi = QUALITY.level === 'high'; QUALITY.shadows = hi; QUALITY.ao = hi;
@@ -959,7 +969,7 @@ function home(instant) { const H = syncHome(); const p = H.target.clone().add(H.
 let SPEC = null; const specById = {}; const srcById = {};
 let selected = null, isolated = null, hovered = null;
 // ---- Dim & Isolate (see-through) ----
-const DIM_OPACITY = 0.15, ISO_OPACITY = 0.05, SEL_OPACITY = 0.5;
+const DIM_OPACITY = 0.15, ISO_OPACITY = 0.025, SEL_OPACITY = 0.5;
 const dimmed = new Set();
 const dimMatCache = new WeakMap();
 const dimMatCacheIso = new WeakMap();
@@ -991,6 +1001,7 @@ function addOutlines(p, kind) {
 function refreshPartVisual(id) {
   const p = byId[id]; if (!p) return;
   const op = partOpacity(id); const fade = op < 1; const strong = op <= 0.2;
+  const isoFade = !!(isolated && isolated !== id && !dimmed.has(id));
   p.obj.children.slice().forEach(o => {
     if (!isVisMesh(o)) return;
     if (!o.userData.baseMat && !(o.material.userData && o.material.userData.isDimMat)) o.userData.baseMat = o.material;
@@ -1000,6 +1011,7 @@ function refreshPartVisual(id) {
     else if (o.userData.solid) delete o.userData.solid;
     if (fade) { o.material = dimMaterial(src, op); o.castShadow = !strong && QUALITY.shadows; o.receiveShadow = QUALITY.shadows; }
     else { o.material = src; o.castShadow = o.receiveShadow = QUALITY.shadows; }
+    o.userData.isoFade = isoFade;
   });
   if (dimmed.has(id)) addOutlines(p, 'dim');
   else if (selected === id) addOutlines(p, 'sel');
@@ -1009,7 +1021,7 @@ function refreshAllVisuals() { parts.forEach(p => refreshPartVisual(p.id)); if (
 function syncDimIsoUI() {
   const on = !!selected, isDim = !!(selected && dimmed.has(selected)), isIso = !!isolated;
   document.querySelectorAll('.dim-btn').forEach(b => { b.textContent = innerWidth <= 720 ? (isDim ? 'See-through ✓' : 'See-through') : (isDim ? 'Transparent ✓' : 'Make Transparent'); b.classList.toggle('hot', isDim); b.setAttribute('aria-pressed', isDim ? 'true' : 'false'); b.title = isDim ? 'This part is see-through (15%). Tap to make it solid again.' : 'See through this part (15% opacity).'; });
-  document.querySelectorAll('.iso-btn').forEach(b => { b.textContent = isIso ? 'Show all' : 'Isolate'; b.classList.toggle('hot', false); b.setAttribute('aria-pressed', isIso ? 'true' : 'false'); b.title = isIso ? 'Show every part again, but keep this one selected.' : 'Fade every other part (5% opacity) so this one stands out.'; });
+  document.querySelectorAll('.iso-btn').forEach(b => { b.textContent = isIso ? 'Show all' : 'Isolate'; b.classList.toggle('hot', false); b.setAttribute('aria-pressed', isIso ? 'true' : 'false'); b.title = isIso ? 'Show every part again, but keep this one selected.' : 'Fade every other part (2.5% opacity) so this one stands out.'; });
   const ib = $('#isoBanner'), db = $('#dimBanner');
   if (isIso) { ib.hidden = false; $('#isoBannerText').textContent = 'ISOLATED: ' + byId[isolated].name + '  (tap to exit)'; } else ib.hidden = true;
   const n = dimmed.size, undim = $('#undimAllBtn');
