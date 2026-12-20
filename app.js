@@ -759,6 +759,26 @@ function roadSpeedMph(rpm, gear) {
   const circIn = D.tireDiaIn * Math.PI;
   return wheelRpm * circIn * 60 / 63360;
 }
+// The recording is a free-rev, so Neutral follows it directly.
+// In gears 1-5 the clutch is engaged and the bike is rolling. Road speed is the
+// speed that the recording rpm would produce in 5th gear. Engine rpm is then the
+// speed that same road speed requires in the selected gear:
+//   rpm_gear = rpm_recording * overall(gear) / overall(5)
+// A lower gear turns the engine faster at one road speed. That is the gearbox
+// relationship, not a measured road test of the recording. RPM is capped at the
+// unverified 7,500 rpm tachometer redline; road speed is then recomputed from the
+// capped rpm so speed, power, sound and animation stay on the same engine speed.
+const REDLINE_RPM = 7500;
+function gearEngineRpm(recordingRpm, gear) {
+  if (!recordingRpm) return 0;
+  if (!gear || gear === 'N') return recordingRpm;
+  const rpm = recordingRpm * overallRatio(gear) / overallRatio('5');
+  return Math.min(REDLINE_RPM, rpm);
+}
+function gearPlaybackRate(recordingRpm, gear) {
+  if (!recordingRpm) return 1;
+  return gearEngineRpm(recordingRpm, gear) / recordingRpm;
+}
 // Estimated crank horsepower. Peak figures are the claimed 53 hp at 7,200 rpm and
 // 54 N·m at 6,800 rpm (unverified secondary sources; Wikipedia places 53 hp at 7,000 rpm).
 // Intermediate points are an illustration anchored to those peaks, not a dyno curve.
@@ -1000,24 +1020,61 @@ async function sndStart() {
   SND.on = true; SND.rpm = SND.IDLE_RPM;
   try { await sndLoad(); } catch (e) { console.warn('engine audio unavailable', e); sndUI(); return; }
   if (!SND.on) return; if (SND.ctx.state === 'suspended') await SND.ctx.resume();
-  if (!SND.idleSrc) { const s = SND.ctx.createBufferSource(); s.buffer = SND.idleBuf; s.loop = true; s.loopStart = SND.loopStart; s.loopEnd = SND.loopEnd; s.connect(SND.idleG); s.start(0, SND.loopStart); SND.idleSrc = s; }
-  sndRamp(SND.idleG, 1, 0.5); sndUI();
+  if (!SND.idleSrc) { const s = SND.ctx.createBufferSource(); s.buffer = SND.idleBuf; s.loop = true; s.loopStart = SND.loopStart; s.loopEnd = SND.loopEnd; s.playbackRate.value = gearPlaybackRate(SND.IDLE_RPM, state.gear); s.connect(SND.idleG); s.start(0, SND.loopStart); SND.idleSrc = s; }
+  sndApplyRate(); sndRamp(SND.idleG, 1, 0.5); sndUI();
 }
-function sndStop() { SND.on = false; SND.rpm = SND.IDLE_RPM; if (!SND.ctx) { sndUI(); return; }
+function sndStop() { SND.on = false; SND.rpm = SND.IDLE_RPM; SND.appliedRate = null; if (!SND.ctx) { sndUI(); return; }
   sndRamp(SND.idleG, 0, 0.35); sndRamp(SND.revG, 0, 0.25); const a = SND.idleSrc, b = SND.revSrc; SND.idleSrc = null; SND.revSrc = null;
   setTimeout(() => { try { a && a.stop(); } catch (e) {} try { b && b.stop(); } catch (e) {} }, 450); sndUI(); }
 function sndRev() { if (!SND.on || !SND.revBuf) return;
-  if (SND.revSrc) { try { SND.revSrc.stop(); } catch (e) {} }
-  const s = SND.ctx.createBufferSource(); s.buffer = SND.revBuf; s.connect(SND.revG); const t0 = SND.ctx.currentTime + 0.02; s.start(t0); SND.revSrc = s; SND.revT0 = t0;
+  if (SND.revSrc) { try { SND.revSrc.stop(); } catch (e) {} SND.revSrc = null; }
+  const s = SND.ctx.createBufferSource(); s.buffer = SND.revBuf; s.connect(SND.revG);
+  const rate = gearPlaybackRate(sndRecordingRpm(), state.gear);
+  s.playbackRate.value = rate;
+  const t0 = SND.ctx.currentTime + 0.02; s.start(t0); SND.revSrc = s; SND.revT0 = t0; SND.revClip0 = 0; SND.revRate = rate;
   // the clip itself contains idle before and after the blips, so crossfade fully to it and back
   sndRamp(SND.idleG, 0, 0.25); sndRamp(SND.revG, 1, 0.2);
-  const dur = SND.revBuf.duration; const back = setTimeout(() => { if (SND.revSrc === s && SND.on) { sndRamp(SND.revG, 0, 0.6); sndRamp(SND.idleG, 1, 0.6); } }, (dur - 0.8) * 1000);
+  const dur = SND.revBuf.duration / Math.max(0.25, rate); const back = setTimeout(() => { if (SND.revSrc === s && SND.on) { sndRamp(SND.revG, 0, 0.6); sndRamp(SND.idleG, 1, 0.6); } }, Math.max(0.2, dur - 0.8) * 1000);
   s.onended = () => { clearTimeout(back); if (SND.revSrc === s) { SND.revSrc = null; if (SND.on) { sndRamp(SND.revG, 0, 0.2); sndRamp(SND.idleG, 1, 0.3); } } };
   sndUI(); }
-// rpm that drives the animation: follows the rev clip's measured rpm envelope while it plays, otherwise the recorded idle
-function sndRpm() { if (!SND.on) return SND.IDLE_RPM;
-  if (SND.revSrc && SND.revRpm && SND.ctx) { const t = SND.ctx.currentTime - SND.revT0, r = SND.revRpm.rpm, i = t / SND.revRpm.dt; if (t >= 0 && i < r.length - 1) { const k = Math.floor(i), f = i - k; return r[k] * (1 - f) + r[k + 1] * f; } }
+function sndClipTime(audioTime) {
+  if (!SND.revSrc || !SND.ctx) return -1;
+  const rate = SND.revSrc.playbackRate.value || 1;
+  const now = audioTime == null ? SND.ctx.currentTime : audioTime;
+  return (SND.revClip0 || 0) + (now - SND.revT0) * rate;
+}
+function sndApplyRate() {
+  if (!SND.ctx) return;
+  const recording = sndRecordingRpm();
+  const rate = gearPlaybackRate(recording, state.gear);
+  if (SND.appliedRate != null && Math.abs(SND.appliedRate - rate) < 0.002) return;
+  if (SND.idleSrc) SND.idleSrc.playbackRate.setTargetAtTime(rate, SND.ctx.currentTime, 0.04);
+  if (SND.revSrc) {
+    SND.revClip0 = Math.max(0, sndClipTime());
+    SND.revT0 = SND.ctx.currentTime;
+    SND.revSrc.playbackRate.setTargetAtTime(rate, SND.ctx.currentTime, 0.04);
+  }
+  SND.appliedRate = rate;
+  SND.revRate = rate;
+}
+// Recording rpm from the clip envelope, in clip time so a gear-dependent playback rate stays aligned.
+function sndRecordingRpm(audioTime) { if (!SND.on) return SND.IDLE_RPM;
+  if (SND.revSrc && SND.revRpm && SND.ctx) { const t = sndClipTime(audioTime), r = SND.revRpm.rpm, i = t / SND.revRpm.dt; if (t >= 0 && i < r.length - 1) { const k = Math.floor(i), f = i - k; return r[k] * (1 - f) + r[k + 1] * f; } }
   return SND.IDLE_RPM; }
+// Audible engine rpm: recording rpm scaled by the current gear playback rate.
+function sndRpm(audioTime) { const recording = sndRecordingRpm(audioTime); return gearEngineRpm(recording, state.gear); }
+// Integrate crank turns across the audio interval so a late frame still matches the sound.
+function crankDeltaForAudio(t0, t1) {
+  const span = Math.max(0, t1 - t0);
+  if (span <= 0) return 0;
+  const steps = Math.max(1, Math.ceil(span / 0.02));
+  let revs = 0;
+  for (let i = 0; i < steps; i++) {
+    const t = t0 + span * (i + 0.5) / steps;
+    revs += sndRpm(t) / 60 * (span / steps);
+  }
+  return revs * Math.PI * 2;
+}
 function sndSetVol(v) { SND.vol = v; try { localStorage.setItem('xsVol', String(v)); } catch (e) {} if (SND.master) sndRamp(SND.master, sndGain(), 0.08); sndUI(); }
 function sndSetMute(m) { SND.muted = m; try { localStorage.setItem('xsMute', m ? '1' : '0'); } catch (e) {} if (SND.master) sndRamp(SND.master, sndGain(), 0.08); sndUI(); }
 function sndUI() { const bar = document.getElementById('soundBar'); if (!bar) return; bar.hidden = !SND.on;
@@ -1318,7 +1375,7 @@ $('#revBtn').onclick = () => sndRev();
 $('#muteBtn').onclick = () => sndSetMute(!SND.muted);
 $('#volSlider').addEventListener('input', e => { const v = +e.target.value; if (SND.muted && v > 0) SND.muted = false; sndSetVol(v); });
 addEventListener('keydown', e => { if ((e.key === 'r' || e.key === 'R') && state.spinning && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) sndRev(); });
-$('#gear').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.gear = b.dataset.g; document.querySelectorAll('#gear button').forEach(x => x.classList.toggle('on', x === b)); updateKinematics(); applyTransforms(); updateGauge(); });
+$('#gear').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.gear = b.dataset.g; document.querySelectorAll('#gear button').forEach(x => x.classList.toggle('on', x === b)); if (state.spinning) { state.rpm = sndRpm(); sndApplyRate(); } updateKinematics(); applyTransforms(); updateGauge(); });
 $('#specBtn').onclick = () => { $('#specSheet').hidden = false; };
 $('#qualityBtn').onclick = () => { QUALITY.level = QUALITY.level === 'high' ? 'low' : 'high'; try { localStorage.setItem('xsQ', QUALITY.level); } catch (e) {} applyQuality(); if (state.lab) applyGhost(true); };
 $('#specClose').onclick = () => { $('#specSheet').hidden = true; };
@@ -1419,17 +1476,26 @@ function lodUpdate(force) { const dist = camera.position.distanceTo(controls.tar
   if (show !== lodShown || force) { lodShown = show; detailMeshes.forEach(m => { m.visible = show; }); } }
 // loop
 let last = performance.now();
+let lastAudio = null;
 let gaugeClock = 0;
 function tick(now) {
   const rawDt = (now - last) / 1000; last = now;
   const dt = Math.min(0.05, rawDt);
-  // Crank angle uses real elapsed time so animation rpm stays with the soundtrack even if a frame is late.
+  // Crank angle follows the audio clock so animation rpm stays with the soundtrack even if a frame is late.
   const spinDt = Math.max(0, rawDt);
   if (state.spinning) {
+    sndApplyRate();
     const tgt = sndRpm();
-    // Follow the recording directly so crank speed and the soundtrack stay on the same rpm.
+    // Crank speed follows the audible engine rpm, including the gear playback rate.
     state.rpm = tgt;
-    const d = spinDt * (state.rpm / 60) * Math.PI * 2;
+    state.recordingRpm = sndRecordingRpm();
+    let d;
+    if (SND.ctx && SND.on) {
+      const audioNow = SND.ctx.currentTime;
+      if (lastAudio == null) lastAudio = audioNow;
+      d = crankDeltaForAudio(lastAudio, audioNow);
+      lastAudio = audioNow;
+    } else d = spinDt * (state.rpm / 60) * Math.PI * 2;
     const prev = state.theta;
     state.theta += d;
     state.animRpm = rawDt > 0 ? (d / rawDt) * 60 / (Math.PI * 2) : 0;
@@ -1441,6 +1507,7 @@ function tick(now) {
     fx.update(spinDt, { running: true, rpm: state.rpm, psi: cyclePsi(), explode: state.explode, lab: state.lab });
     state._prevTheta = prev;
   } else {
+    lastAudio = null;
     state.animRpm = 0;
     if (engineFx) engineFx.update(dt, { running: false, rpm: 0, psi: cyclePsi(), explode: state.explode, lab: state.lab });
     chainLinks.visible = false;
@@ -1498,6 +1565,10 @@ function updateGauge() {
   set('gKmh', (mph * 1.60934).toFixed(1));
   set('gHp', hp.toFixed(1));
   set('gOut', state.gear === 'N' || !state.spinning ? '0' : Math.round(rpm / overallRatio(state.gear)) + '');
+  const note = document.querySelector('#gaugePanel .gaugeNote');
+  if (note) note.textContent = state.gear === 'N'
+    ? 'Neutral: engine rpm follows the free-rev recording, and road speed is 0. Horsepower is an estimate.'
+    : 'In gear, road speed is the speed this recording rpm would make in 5th. Engine rpm is whatever that road speed needs in the selected gear, capped at the unverified 7,500 rpm redline. Horsepower is an estimate.';
   drawSpeedo(mph);
 }
 function drawSpeedo(mph) {
@@ -1525,8 +1596,9 @@ async function init() {
 }
 window.__gs = { SND, sndRev, sndRpm, lodUpdate, detailMeshes, parts, byId, isolate, showAll, selectPart, camera, controls, toggleDim, undimAll, exitIsolate, clearSelection, sheetCtl, get isolated() { return isolated; }, get selected() { return selected; }, dimmed, state, CST, QUALITY, setLab, renderChapter, setThrottle, view: (p, t) => { camAnim = null; camera.position.set(...p); controls.target.set(...t); controls.update(); }, setQuality: l => { QUALITY.level = l; applyQuality(); }, setExplode: k => { const el = $('#explode'); el.value = k; el.dispatchEvent(new Event('input')); }, step: (n = 1, d = 0.05) => { for (let i = 0; i < n; i++) { state.theta += d; updateKinematics(d); } applyTransforms(); }, renderer, engineBounds, home,
   roadSpeedMph, horsepowerAt, overallRatio, sparkAdvanceDeg,
-  sampleRun: () => ({ spinning: state.spinning, gear: state.gear, soundRpm: sndRpm(), animRpm: state.animRpm, displayRpm: state.rpm, mph: roadSpeedMph(state.spinning ? state.rpm : 0, state.gear), hp: horsepowerAt(state.spinning ? state.rpm : 0), theta: state.theta, audioReady: !!(SND.idleBuf && SND.revBuf) }),
-  setGear: g => { state.gear = g; document.querySelectorAll('#gear button').forEach(x => x.classList.toggle('on', x.dataset.g === g)); updateKinematics(); applyTransforms(); updateGauge(); },
+  sampleRun: () => ({ spinning: state.spinning, gear: state.gear, recordingRpm: sndRecordingRpm(), soundRpm: sndRpm(), playbackRate: gearPlaybackRate(sndRecordingRpm(), state.gear), animRpm: state.animRpm, displayRpm: state.rpm, mph: roadSpeedMph(state.spinning ? state.rpm : 0, state.gear), hp: horsepowerAt(state.spinning ? state.rpm : 0), theta: state.theta, audioReady: !!(SND.idleBuf && SND.revBuf) }),
+  setGear: g => { state.gear = g; document.querySelectorAll('#gear button').forEach(x => x.classList.toggle('on', x.dataset.g === g)); if (state.spinning) { state.rpm = sndRpm(); sndApplyRate(); } updateKinematics(); applyTransforms(); updateGauge(); },
+  gearEngineRpm, gearPlaybackRate,
 };
 init();
 // ---------- Ask-the-engine: synonyms (1978 Yamaha XS650E) ----------

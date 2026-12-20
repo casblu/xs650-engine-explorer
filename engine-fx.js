@@ -63,7 +63,7 @@ export function createEngineFx(ctx) {
   const nMix = qualityHigh ? 18 : 10;
   const nFire = qualityHigh ? 16 : 8;
   const nEx = qualityHigh ? 16 : 8;
-  const nSmoke = qualityHigh ? 22 : 12;
+    const nSmoke = qualityHigh ? 14 : 8;
 
   const cylinders = {};
   cylNames.forEach(c => {
@@ -71,19 +71,20 @@ export function createEngineFx(ctx) {
     const intake = onAx(headBase + 28, -78, CX[c]);
     const exhaustPort = onAx(headBase + 30, 92, CX[c]);
     const mix = makePoints(nMix, 0xc77dff, 7.5, true);
-    const fire = makePoints(nFire, 0xffc15a, 14, true);
+    const fire = makePoints(nFire, 0xff8a2a, 16, true);
     const gas = makePoints(nEx, 0xff6a2a, 5, true);
-    const smoke = makePoints(nSmoke, 0xe4dfd6, 16, false);
-    const heat = makePoints(qualityHigh ? 10 : 6, 0xffb070, 18, true);
+    const smoke = makePoints(nSmoke, 0x8d8984, 6.5, false);
+    const heat = makePoints(qualityHigh ? 8 : 5, 0xffc090, 7, true);
     group.add(mix, fire, gas, smoke, heat);
 
     const flame = new THREE.Mesh(
-      new THREE.SphereGeometry(22, 12, 10),
-      new THREE.MeshBasicMaterial({ color: 0xff9a32, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })
+      new THREE.SphereGeometry(26, 12, 10),
+      new THREE.MeshBasicMaterial({ color: 0xff6a12, transparent: true, opacity: 0, depthWrite: false, blending: THREE.NormalBlending })
     );
     flame.position.copy(chamber);
     flame.raycast = () => {};
     flame.renderOrder = 5;
+    flame.material.toneMapped = false;
     group.add(flame);
 
     const spark = new THREE.Mesh(
@@ -93,11 +94,12 @@ export function createEngineFx(ctx) {
     spark.position.copy(plugPoint(c));
     spark.raycast = () => {};
     spark.renderOrder = 7;
+    spark.material.toneMapped = false;
     group.add(spark);
 
     cylinders[c] = {
       chamber, intake, exhaustPort, mix, fire, gas, smoke, flame, spark,
-      heat, heatN: qualityHigh ? 10 : 6, heatU: new Float32Array(qualityHigh ? 10 : 6),
+      heat, heatN: qualityHigh ? 8 : 5, heatU: new Float32Array(qualityHigh ? 8 : 5),
       mixU: new Float32Array(nMix), fireU: new Float32Array(nFire), gasU: new Float32Array(nEx), smokeU: new Float32Array(nSmoke),
       sparkAge: 9, burn: 0, smokeLife: new Float32Array(nSmoke),
     };
@@ -185,9 +187,10 @@ export function createEngineFx(ctx) {
     // Power stroke starts at compression TDC (0°) and runs to 180°.
     const onPower = phase < 180;
     const fireAmt = running ? cy.burn * (onPower ? 1 : 0.15) : 0;
-    cy.flame.material.opacity = fireAmt * 0.95;
+    cy.flame.material.opacity = fireAmt * 0.9;
     cy.flame.material.depthTest = false;
-    cy.flame.scale.setScalar(0.55 + fireAmt * 0.7);
+    cy.flame.material.color.setHex(fireAmt > 0.45 ? 0xffb040 : 0xff7a28);
+    cy.flame.scale.setScalar(0.7 + fireAmt * 0.85);
     cy.spark.material.depthTest = false;
 
     // Intake: 36° BTDC to 68° ABDC → cycle 684° through 248°.
@@ -196,7 +199,7 @@ export function createEngineFx(ctx) {
     const exhaustOpen = phase >= 112 && phase <= 396;
 
     const mixAttr = cy.mix.geometry.attributes.position;
-    cy.mix.material.opacity = running && intakeOpen ? 0.85 : 0;
+    cy.mix.material.opacity = running && intakeOpen ? 0.45 : 0;
     cy.mix.visible = cy.mix.material.opacity > 0.02;
     for (let i = 0; i < nMix; i++) {
       cy.mixU[i] = (cy.mixU[i] + dt * (0.8 + rpm / 2500)) % 1;
@@ -236,17 +239,17 @@ export function createEngineFx(ctx) {
 
     const smokeAttr = cy.smoke.geometry.attributes.position;
     const pulse = running ? (exhaustOpen ? 0.55 + 0.45 * throttleish : 0.22 + 0.25 * throttleish) : 0;
-    cy.smoke.material.opacity = Math.min(0.78, pulse * 0.9);
+    cy.smoke.material.opacity = Math.min(0.32, pulse * 0.38);
     const tan = headerTan(c);
-    cy.heat.material.opacity = running ? 0.28 + 0.25 * throttleish : 0;
+    cy.heat.material.opacity = running ? 0.10 + 0.08 * throttleish : 0;
     cy.heat.visible = cy.heat.material.opacity > 0.04;
     const heatAttr = cy.heat.geometry.attributes.position;
     for (let i = 0; i < cy.heatN; i++) {
       cy.heatU[i] = (cy.heatU[i] + visDt * (0.35 + rpm / 8000)) % 1;
       const u = cy.heatU[i];
-      const p = end.clone().addScaledVector(tan, 10 + u * 70);
-      p.x += Math.sin(u * 9 + i + cy.sparkAge) * (4 + u * 10);
-      p.y += 8 + u * 36;
+      const p = end.clone().addScaledVector(tan, 6 + u * 28);
+      p.x += Math.sin(u * 11 + i + cy.sparkAge * 3) * (2 + u * 5);
+      p.y += 4 + u * 16;
       setPoint(heatAttr, i, p);
     }
     heatAttr.needsUpdate = true;
@@ -255,10 +258,10 @@ export function createEngineFx(ctx) {
       cy.smokeU[i] += dt * (0.25 + rpm / 6000);
       if (cy.smokeU[i] > 1) cy.smokeU[i] -= 1;
       const u = cy.smokeU[i];
-      const p = end.clone().addScaledVector(tan, 8 + u * 90);
-      p.x += Math.sin(u * 7 + i) * (6 + u * 16);
-      p.y += u * 28 + Math.cos(i) * 4;
-      p.z += Math.cos(u * 5 + i * 0.4) * (4 + u * 10);
+      const p = end.clone().addScaledVector(tan, 4 + u * 36);
+      p.x += Math.sin(u * 8 + i) * (1.5 + u * 4);
+      p.y += u * 10 + Math.cos(i) * 1.5;
+      p.z += Math.cos(u * 6 + i * 0.4) * (1.2 + u * 3);
       setPoint(smokeAttr, i, p);
     }
     smokeAttr.needsUpdate = true;
@@ -309,16 +312,16 @@ export const HeatShader = {
     varying vec2 vUv;
     float blob(vec2 uv, vec2 p){
       vec2 d = (uv - p) * vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
-      return smoothstep(0.28, 0.02, length(d));
+      return smoothstep(0.16, 0.015, length(d));
     }
     void main(){
       vec2 uv = vUv;
       float m = max(blob(uv, uP0), blob(uv, uP1)) * uStrength;
       // Behind the outlet the plume rises, so bias the sample upward in screen space.
-      float wave = sin(uv.y * 42.0 + uTime * 9.0) * 0.0045 + sin(uv.x * 30.0 - uTime * 6.5) * 0.003;
-      uv += vec2(wave, wave * 0.65) * m;
+      float wave = sin(uv.y * 56.0 + uTime * 11.0) * 0.006 + sin(uv.x * 38.0 - uTime * 7.5) * 0.0035;
+      uv += vec2(wave, wave * 0.8) * m;
       vec4 col = texture2D(tDiffuse, uv);
-      col.rgb += vec3(0.08, 0.03, 0.0) * m * 0.35;
+      col.rgb += vec3(0.05, 0.02, 0.0) * m * 0.22;
       gl_FragColor = col;
     }`,
 };
