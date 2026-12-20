@@ -91,10 +91,10 @@ export function installMouseLegend({ canvas, controls, THREE, hintEl }) {
     const bits = [];
     for (const btn of ['middle', 'left', 'right']) {
       const action = bindings[btn];
-      const name = BUTTON_LABEL[btn];
+      const name = BUTTON_LABEL[btn].toLowerCase();
       if (action === 'orbit') bits.push(`${name}-drag to orbit`);
       else if (action === 'pan') bits.push(`${name}-drag to pan`);
-      else if (action === 'menu') bits.push(`${name}-click or ${name.toLowerCase()}-hold a part for the menu`);
+      else if (action === 'menu') bits.push(`${name}-click or ${name}-hold a part for the menu`);
       else if (action === 'select') bits.push(`${name}-click a part to select it`);
     }
     if (!buttonFor(bindings, 'select') && buttonFor(bindings, 'pan')) bits.push('tap a part to select it');
