@@ -18,7 +18,19 @@
     <div class="seg" id="gear" role="group" aria-label="Transmission gear">
       <button data-g="N">N</button><button data-g="1" class="on">1</button><button data-g="2">2</button><button data-g="3">3</button><button data-g="4">4</button><button data-g="5">5</button>
     </div>
+    <button id="gaugeBtn" class="pill gauge-toggle" type="button" aria-pressed="false" title="Show speedometer and horsepower">Gauges</button>
   </header>
+
+  <aside id="gaugePanel" hidden aria-label="Speedometer and horsepower">
+    <div class="gaugeHead"><b>Gauges</b><small>estimate</small></div>
+    <canvas id="speedo" width="168" height="108" aria-hidden="true"></canvas>
+    <div class="gaugeRead">
+      <div><span>Speed</span><b id="gMph">0.0</b><small>mph · <i id="gKmh">0.0</i> km/h</small></div>
+      <div><span>Power</span><b id="gHp">0.0</b><small>hp estimate</small></div>
+    </div>
+    <div class="gaugeMeta"><span>Gear <b id="gGear">1</b></span><span><b id="gRpm">0</b> rpm</span><span>Output <b id="gOut">0</b> rpm</span></div>
+    <p class="gaugeNote">Road speed is calculated for gears 1–5 with the clutch engaged, stock ratios, and an estimated 26.73 in rear-tyre diameter. Neutral is 0 mph. Horsepower follows an estimated curve anchored to the claimed 53 hp at 7,200 rpm.</p>
+  </aside>
 
   <div id="isoBar" hidden>
     <button id="backBtn" class="pill strong">← Exit</button>

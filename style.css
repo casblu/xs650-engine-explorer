@@ -222,6 +222,26 @@ body.has-banners #isoBar{display:none}
   body:has(#list:not([hidden])):has(#info:not([hidden])) #isoBar{max-width:calc(100% - 342px - 388px - var(--nf-safe))}
 }
 
+/* compact speedometer / horsepower option */
+.gauge-toggle{flex:none;padding:6px 10px;font-size:12px;border-radius:999px}
+#gaugePanel{position:absolute;top:calc(58px + env(safe-area-inset-top));right:calc(14px + var(--nf-safe) + env(safe-area-inset-right,0px));z-index:6;width:188px;padding:8px 10px 8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(14px)}
+#gaugePanel[hidden]{display:none}
+.gaugeHead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.gaugeHead b{font-size:12px}
+.gaugeHead small{color:var(--warn);font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+#speedo{display:block;width:168px;height:108px}
+.gaugeRead{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:-6px}
+.gaugeRead span,.gaugeMeta{color:var(--mut);font-size:10.5px}
+.gaugeRead b{display:block;font-size:18px;font-variant-numeric:tabular-nums;line-height:1.1}
+.gaugeRead small{color:var(--mut);font-size:10px}
+.gaugeRead i{font-style:normal}
+.gaugeMeta{display:flex;justify-content:space-between;gap:6px;margin-top:6px;font-variant-numeric:tabular-nums}
+.gaugeNote{margin:6px 0 0;color:var(--mut);font-size:10px;line-height:1.35}
+@media (max-width:720px){
+  #gaugePanel{top:calc(52px + env(safe-area-inset-top));right:8px;width:168px}
+  .gaugeNote{display:none}
+}
+
 /* engine sound bar (shown while the engine runs) */
 #soundBar{display:flex;align-items:center;gap:8px;margin:2px 0 8px;font-size:12px}
 #soundBar[hidden]{display:none}

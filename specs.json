@@ -152,9 +152,23 @@
    ]
   },
   {
-   "id": "CALC",
+    "id": "CALC",
    "title": "Calculation from verified values",
    "urls": []
+  },
+  {
+   "id": "DUN",
+   "title": "Dunlop K70 specification table: 4.00-18 overall diameter 26.73 in (a current tyre of the stock size, not the 1978 original-equipment tyre)",
+   "urls": [
+    "https://www.dunlopmotorcycletires.com/tire-line/k70/"
+   ]
+  },
+  {
+   "id": "CW70",
+   "title": "Cycle World, March 1970, Yamaha XS-650 road test (7500-rpm redline on the early model)",
+   "urls": [
+    "https://magazine.cycleworld.com/article/1970/3/1/yamaha-xs-650"
+   ]
   }
  ],
  "specs": [
@@ -1086,6 +1100,51 @@
     "SGG"
    ],
    "note": "Shows where the 8.4:1 and 8.7:1 figures in secondary sources come from. 8.4:1 appears only in sites without a factory citation (WIKI, MCS, CC)."
+  },
+  {
+   "id": "tire_r",
+   "system": "perf",
+   "label": "Rear tyre",
+   "value": "4.00H-18 4PR (Bridgestone or Yokohama)",
+   "status": "verified",
+   "sources": ["SMA", "MCS"],
+   "note": "XS650E service-manual tyre table and motorcyclespecifications.com agree on the size. Wikipedia lists 4.00 × 18 for the model generally."
+  },
+  {
+   "id": "tire_f",
+   "system": "perf",
+   "label": "Front tyre",
+   "value": "3.50H-19 4PR (Bridgestone or Yokohama)",
+   "status": "verified",
+   "sources": ["SMA", "MCS"],
+   "note": "Same sources as the rear tyre. Road speed uses the rear tyre only."
+  },
+  {
+   "id": "tire_dia",
+   "system": "perf",
+   "label": "Rear tyre overall diameter used for road speed",
+   "value": "26.73 in (679 mm), estimate",
+   "status": "unverified",
+   "sources": ["DUN", "CW", "CALC"],
+   "note": "ESTIMATE. The 1978 Bridgestone/Yokohama overall diameter was not found. 26.73 in is the Dunlop K70 4.00-18 published diameter. Cross-check: Cycle World, March 1979, said an indicated 65 mph needs about 4,200 rpm; in 5th gear with stock ratios that is about 65.5 mph at this diameter. Other 4.00-18 tyres are published around 25.75-26.8 in, so road speed can be off by a few percent."
+  },
+  {
+   "id": "redline",
+   "system": "perf",
+   "label": "Tachometer redline",
+   "value": "7,500 rpm (early XS650 road test and later owner reports; not confirmed on a 1978 XS650E tachometer photo in this pass)",
+   "status": "unverified",
+   "sources": ["CW70"],
+   "note": "The 1978 service manual says not to run the engine in neutral above 6,000 rpm for more than 1 or 2 seconds. That is a neutral warning, not a published redline. The rev recording used here peaks near 3,310 rpm."
+  },
+  {
+   "id": "road",
+   "system": "perf",
+   "label": "Calculated road speed",
+   "value": "mph = (engine rpm / (primary × gear × final)) × rear-tyre circumference × 60 / 63,360. Neutral = 0.",
+   "status": "unverified",
+   "sources": ["CALC", "SMA", "DUN"],
+   "note": "Uses verified ratios 72/27, the gearbox ratios, and 34/17, plus the estimated tyre diameter. Assumes the clutch is fully engaged. Not a measured road test of this explorer."
   }
  ]
 }
